@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rajveer Singh | Product &amp; Data">
-<meta property="og:description" content="Case studies in product, data and AI: call prep cut from 35 to 4 minutes, 3 US client go-lives, and a live ML rent-deal finder. Open to APM and analyst roles.">
+<meta property="og:description" content="Product and data case studies: call prep cut from 35 to 4 minutes, 3 US client stores launched, and a live rent-deal finder. Open to APM and analyst roles.">
 <meta property="og:url" content="https://rajveers-portfolio-eta.vercel.app/">
 <meta property="og:image" content="https://rajveers-portfolio-eta.vercel.app/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -21,12 +21,12 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23121213%22/%3E%3Cg fill=%22none%22 stroke=%22%23FF611B%22 stroke-width=%226%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M21 49V17h12a8.5 8.5 0 0 1 0 17H21M33 34l11 15%22/%3E%3C/g%3E%3Crect y=%2231%22 width=%2264%22 height=%222%22 fill=%22%23000%22 opacity=%22.43%22/%3E%3C/svg%3E" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#111017">
+<meta name="theme-color" content="#110E1A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Doto:wght@400;700&family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <script>
-document.documentElement.className='js';document.documentElement.setAttribute('data-theme','dusk');(function(){try{var t=localStorage.getItem('theme-v2');if(['light','dark','graphite','dusk','lichen','porcelain','red'].indexOf(t)>-1)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+document.documentElement.className='js';document.documentElement.setAttribute('data-theme','violet');(function(){try{var t=localStorage.getItem('theme-v2');if(['sky','sand','ocean','moss','violet','graphite','red'].indexOf(t)>-1)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 </script>
 <style>
 :root{
@@ -48,14 +48,6 @@ document.documentElement.className='js';document.documentElement.setAttribute('d
     --btn-bg:#EDECE8;--btn-text:#151516;
   }
 }
-:root[data-theme="dark"]{
-  --page:#151516;--tile:#1E1E20;--raised:#242426;--inset:#2A2A2D;
-  --text:#EDECE8;--muted:#9B9BA0;--line:#2E2E31;
-  --accent:#FF7A3D;--accent-text:#FF8A52;--glow:255,122,61;--teal:#1C7C9C;--teal-text:#6CC3DC;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.25);
-  --shadow-up:0 2px 4px rgba(0,0,0,.35),0 14px 36px rgba(0,0,0,.35);
-  --btn-bg:#EDECE8;--btn-text:#151516;
-}
 :root[data-theme="graphite"]{
   --page:#0E0E0F;--tile:#18181A;--raised:#1F1F22;--inset:#26262A;
   --text:#EDEBE6;--muted:#8E8E93;--line:#252528;
@@ -65,31 +57,44 @@ document.documentElement.className='js';document.documentElement.setAttribute('d
   --btn-bg:#EDEBE6;--btn-text:#0E0E0F;--fd-bg:#0E0E0F;--fd-text:#E2B66E;--bar-a:#8A5A12;--bar-b:#4A3008;
   color-scheme:dark;
 }
-:root[data-theme="dusk"]{
-  --page:#111017;--tile:#1B1A23;--raised:#22212C;--inset:#2A2936;
-  --text:#EEECF5;--muted:#9A97AB;--line:#2B2937;
-  --accent:#8FE3C3;--accent-text:#8FE3C3;--glow:143,227,195;--teal:#3A5FB0;--teal-text:#8FE3C3;
+:root[data-theme="ocean"]{
+  --page:#0A1119;--tile:#111B25;--raised:#16222E;--inset:#1C2B38;--text:#E8EEF3;--muted:#8FA1AF;--line:#1F2E3B;
+  --accent:#5DB8FF;--accent-text:#7CC6FF;--glow:93,184,255;--teal:#3E5C86;--teal-text:#7CC6FF;
+  --btn-bg:#E8EEF3;--btn-text:#0A1119;--fd-bg:#070C12;--fd-text:#7CC6FF;--bar-a:#3E5C86;--bar-b:#1E2F47;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.25);
   --shadow-up:0 2px 4px rgba(0,0,0,.35),0 14px 36px rgba(0,0,0,.35);
-  --btn-bg:#EEECF5;--btn-text:#111017;--fd-bg:#0B0A10;--fd-text:#8FE3C3;--bar-a:#3A5FB0;--bar-b:#1B2F5E;
   color-scheme:dark;
 }
-:root[data-theme="lichen"]{
-  --page:#E2E6DF;--tile:#F2F4EF;--raised:#E7EBE4;--inset:#D6DCD3;
-  --text:#18201A;--muted:#5F6860;--line:#CFD6CC;
-  --accent:#2D6A4F;--accent-text:#2D6A4F;--glow:45,106,79;--teal:#3F5B73;--teal-text:#3F5B73;
-  --shadow:0 1px 2px rgba(24,32,26,.05),0 10px 30px rgba(24,32,26,.07);
-  --shadow-up:0 2px 4px rgba(24,32,26,.06),0 14px 36px rgba(24,32,26,.11);
-  --btn-bg:#18201A;--btn-text:#F2F4EF;--fd-bg:#13201A;--fd-text:#8FD1AE;--bar-a:#3F5B73;--bar-b:#1F2F3D;
+:root[data-theme="moss"]{
+  --page:#0C130F;--tile:#131C16;--raised:#19241C;--inset:#1F2D23;--text:#E8F0E9;--muted:#90A395;--line:#203025;
+  --accent:#86D99A;--accent-text:#86D99A;--glow:134,217,154;--teal:#3C6B52;--teal-text:#86D99A;
+  --btn-bg:#E8F0E9;--btn-text:#0C130F;--fd-bg:#08100B;--fd-text:#86D99A;--bar-a:#3C6B52;--bar-b:#1D3628;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.25);
+  --shadow-up:0 2px 4px rgba(0,0,0,.35),0 14px 36px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+:root[data-theme="violet"]{
+  --page:#110E1A;--tile:#191526;--raised:#201B30;--inset:#28223B;--text:#EEEAF7;--muted:#A099B8;--line:#29233E;
+  --accent:#B9A1FF;--accent-text:#C4B0FF;--glow:185,161,255;--teal:#5A4AA8;--teal-text:#C4B0FF;
+  --btn-bg:#EEEAF7;--btn-text:#110E1A;--fd-bg:#0B0912;--fd-text:#C4B0FF;--bar-a:#5A4AA8;--bar-b:#2D2556;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.25);
+  --shadow-up:0 2px 4px rgba(0,0,0,.35),0 14px 36px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+:root[data-theme="sand"]{
+  --page:#EFE9DF;--tile:#FBF8F2;--raised:#F4EFE6;--inset:#E7DFD2;--text:#2A2119;--muted:#6E6254;--line:#E1D8C9;
+  --accent:#C4572E;--accent-text:#A3451F;--glow:196,87,46;--teal:#2F5D62;--teal-text:#2F5D62;
+  --btn-bg:#2A2119;--btn-text:#FBF8F2;--fd-bg:#241B14;--fd-text:#F09A6E;--bar-a:#2F5D62;--bar-b:#16312F;
+  --shadow:0 1px 2px rgba(20,24,30,.05),0 10px 30px rgba(20,24,30,.07);
+  --shadow-up:0 2px 4px rgba(20,24,30,.06),0 14px 36px rgba(20,24,30,.11);
   color-scheme:light;
 }
-:root[data-theme="porcelain"]{
-  --page:#ECECE9;--tile:#FAFAF8;--raised:#F0F0ED;--inset:#E3E3DF;
-  --text:#17171A;--muted:#6B6B72;--line:#DEDEDA;
-  --accent:#7A2E66;--accent-text:#7A2E66;--glow:122,46,102;--teal:#2C5F6E;--teal-text:#2C5F6E;
-  --shadow:0 1px 2px rgba(24,32,26,.05),0 10px 30px rgba(24,32,26,.07);
-  --shadow-up:0 2px 4px rgba(24,32,26,.06),0 14px 36px rgba(24,32,26,.11);
-  --btn-bg:#17171A;--btn-text:#FFFFFF;--fd-bg:#1A1318;--fd-text:#D58BC0;--bar-a:#2C5F6E;--bar-b:#132F37;
+:root[data-theme="sky"]{
+  --page:#EAF0F7;--tile:#FFFFFF;--raised:#F3F6FB;--inset:#DDE6F1;--text:#0F1D31;--muted:#53637A;--line:#D6E0EC;
+  --accent:#2F6BFF;--accent-text:#2456D6;--glow:47,107,255;--teal:#0E8577;--teal-text:#0B6E62;
+  --btn-bg:#0F1D31;--btn-text:#FFFFFF;--fd-bg:#0D1830;--fd-text:#8DB2FF;--bar-a:#0E8577;--bar-b:#08463F;
+  --shadow:0 1px 2px rgba(20,24,30,.05),0 10px 30px rgba(20,24,30,.07);
+  --shadow-up:0 2px 4px rgba(20,24,30,.06),0 14px 36px rgba(20,24,30,.11);
   color-scheme:light;
 }
 :root[data-theme="red"]{
@@ -139,8 +144,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .small{font-size:14px;color:var(--muted)}
 
 /* entrance: transitions only, classes are only ever added, so nothing can replay */
-.grid>.tile{transition:opacity 700ms var(--ease-out),translate 850ms var(--ease-out),scale 850ms var(--ease-out),transform 160ms var(--ease-out),box-shadow 160ms var(--ease-out)}
-.js .grid>.tile:not(.seen){opacity:0;translate:0 32px;scale:.985}
+.grid>.tile{transition:opacity 800ms var(--ease-out),translate 1000ms var(--ease-out),scale 1000ms var(--ease-out),transform 420ms var(--ease-out),box-shadow 420ms var(--ease-out)}
+.js .grid>.tile:not(.seen){opacity:0;translate:0 18px;scale:.99}
 
 /* hero */
 .hero{grid-column:1/8;grid-row:span 2;display:flex;flex-direction:column;justify-content:flex-start;min-height:360px}
@@ -188,7 +193,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .player.nojs .pl-head,.player.nojs .pl-row{display:none}
 
 /* cases */
-.case{grid-column:span 6;display:flex;flex-direction:column;transition:transform 160ms var(--ease-out),box-shadow 160ms var(--ease-out);padding:0}
+.case{grid-column:span 6;display:flex;flex-direction:column;transition:transform 420ms var(--ease-out),box-shadow 420ms var(--ease-out);padding:0}
 @media (hover:hover) and (pointer:fine){.case:hover{transform:perspective(900px) translateY(-2px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:var(--shadow-up)}}
 .case>button{padding:var(--pad);display:flex;flex-direction:column;flex:1;border-radius:24px;width:100%;position:relative;transition:transform 160ms var(--ease-out)}
 .case>button:active{transform:scale(.98)}
@@ -205,7 +210,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 
 .case.feat{grid-column:8/13}
 .studies{grid-column:1/-1}
-.study{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .25s,opacity .25s;margin:0}
+.study{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows 480ms var(--ease-out),opacity 360ms var(--ease-out);margin:0}
 .study.open{grid-template-rows:1fr;opacity:1}
 .study>div{overflow:hidden}
 .study.open+.study,.study.open{margin-top:0}
@@ -248,15 +253,24 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .lrow ul{list-style:none;padding:0}
 .lrow em{font-style:normal;color:var(--muted);display:block;font-size:14px}
 
+
+/* experience roles */
+.role .rt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:500}
+.now-tag{font:500 10px/1 "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text);border:1px solid currentColor;border-radius:999px;padding:4px 7px 3px;position:relative}
+.role>.small{margin-top:8px}
+.lrow ul.pts{list-style:none;padding:0;margin-top:8px}
+.lrow ul.pts li{position:relative;padding-left:16px;font-size:14px;line-height:1.5;color:var(--muted);margin-top:6px}
+.lrow ul.pts li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.7}
+.lrow dd>ul>li.role+li.role{margin-top:20px;padding-top:18px;border-top:1px dashed var(--line)}
 /* how i work */
 .how{grid-column:span 4}
 .acc{border-top:1px solid var(--line)}
 .acc:last-child{border-bottom:1px solid var(--line)}
 .acc button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;font-weight:500;font-size:17px;padding:10px 0}
 .acc sup{font:400 12px "DM Mono",monospace;color:var(--muted);margin-right:8px}
-.acc .pm{font-size:22px;font-weight:400;color:var(--muted);transition:transform .25s;flex:none;width:24px;text-align:center}
+.acc .pm{font-size:22px;font-weight:400;color:var(--muted);transition:transform 420ms var(--ease-out),color 200ms var(--ease-out);flex:none;width:24px;text-align:center}
 .acc button[aria-expanded="true"] .pm{transform:rotate(45deg)}
-.acc .body{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .25s,opacity .25s}
+.acc .body{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows 420ms var(--ease-out),opacity 320ms var(--ease-out)}
 .acc .body.open{grid-template-rows:1fr;opacity:1}
 .acc .body>p{overflow:hidden;font-size:15px;color:var(--muted)}
 .acc .body.open>p{padding-bottom:16px}
@@ -307,7 +321,7 @@ footer{margin-top:24px;font-size:13px;color:var(--muted);text-align:center}
 @keyframes ping{from{transform:scale(1);opacity:.5}to{transform:scale(2.8);opacity:0}}
 @keyframes blink{50%{opacity:.15}}
 .pill .dot,.mail .dot{position:relative}
-.pill .dot::after,.mail .dot::after{content:"";position:absolute;inset:0;border-radius:999px;background:var(--accent);opacity:0;animation:ping 2.4s var(--ease-out) infinite}
+.pill .dot::after,.mail .dot::after{content:"";position:absolute;inset:0;border-radius:999px;background:var(--accent);opacity:0;animation:ping 3.2s var(--ease-out) infinite}
 .ul{position:relative;display:inline-block}
 .ul svg{position:absolute;left:0;bottom:-6px;width:100%;height:auto;overflow:visible}
 .ul path{fill:none;stroke:var(--accent);stroke-width:1.3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;animation:draw 700ms var(--ease-out) 900ms both}
@@ -540,6 +554,70 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
 .vol::-moz-range-thumb{width:14px;height:14px;border-radius:50%;border:0;background:var(--accent)}
 .vol:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
 
+
+/* music player, styled like a video player: lyrics play as subtitles */
+.player.vp{--vp:#060608;--vp-t:#F4F2EE;--vp-m:rgba(244,242,238,.62);background:var(--vp);border-color:rgba(255,255,255,.07);color:var(--vp-t);padding:0;overflow:hidden;display:flex;flex-direction:column}
+.vp-screen{position:relative;height:300px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 45%,rgba(var(--glow),calc(.07 + var(--beat,0)*.16)),transparent 62%)}
+.vp-top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:14px 16px 0 18px;z-index:3}
+.vp-now{display:inline-flex;align-items:center;gap:4px;font-size:15px;color:var(--vp-t)}
+.vp-now svg{width:18px;height:18px}
+.vp .vb{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;flex:none;color:var(--vp-t);opacity:.88;transition:opacity 160ms var(--ease-out),background-color 160ms var(--ease-out),transform 160ms var(--ease-out)}
+.vp .vb svg{width:21px;height:21px}
+.vp .vb:active{transform:scale(.92)}
+@media (hover:hover){.vp .vb:hover{opacity:1;background:rgba(255,255,255,.08)}}
+#cc[aria-pressed="false"]{opacity:.45}
+.vp .art{width:92px;height:92px;margin-top:-34px;border-radius:50%;box-shadow:0 0 calc(20px + var(--beat,0)*50px) rgba(var(--glow),calc(.18 + var(--beat,0)*.35));opacity:.92}
+.vp .art.has-cover{width:120px;height:120px;border-radius:12px}
+.vp .bars{position:absolute;left:18px;right:18px;bottom:0;height:46%;margin:0;gap:4px;opacity:0;pointer-events:none;transition:opacity 600ms var(--ease-out)}
+.vp.playing .bars{opacity:.16}
+.vp .bars i{max-width:none;border-radius:3px 3px 0 0}
+.vp-sub{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 36px);text-align:center;margin:0;z-index:2;transition:opacity 250ms var(--ease-out)}
+.vp-sub span{display:inline;padding:3px 10px;line-height:1.5;font-size:21px;font-weight:500;letter-spacing:-.005em;color:#fff;background:rgba(0,0,0,.55);-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:6px;text-wrap:balance}
+.vp-sub span.idle{font-family:"Instrument Serif",serif;font-style:italic;font-size:24px;background:none}
+.vp-sub span.swap{animation:subIn 220ms var(--ease-out)}
+@keyframes subIn{from{opacity:0}to{opacity:1}}
+.vp.no-cc .vp-sub{opacity:0}
+.vp-meta{padding:16px 20px 0}
+.vp .pl-title{font-size:19px;font-weight:600;line-height:1.25;letter-spacing:-.01em;color:var(--vp-t)}
+.vp-info{display:flex;align-items:center;flex-wrap:wrap;gap:0 8px;margin-top:4px;font:400 13px/1.5 "DM Mono",monospace;color:var(--vp-m)}
+.vp-pick{display:inline-flex;align-items:center;gap:5px}
+.vp-pick svg{width:13px;height:13px;color:var(--accent)}
+#plartist:empty,#plartist:empty+.vp-dot{display:none}
+.vp .pl-row{padding:14px 20px 4px}
+.vp .bar{height:4px;background:rgba(255,255,255,.16)}
+.vp .bar i{background:var(--accent)}
+.vp .bar b{width:12px;height:12px;top:-4px;margin-left:-6px;opacity:0;transition:transform 1000ms linear,opacity 160ms var(--ease-out)}
+.vp .bar.seek b{transition:opacity 160ms var(--ease-out)}
+.vp .bar:hover b,.vp .bar:focus-visible b{opacity:1}
+.vp-ctrl{display:flex;align-items:center;gap:2px;padding:6px 12px 12px}
+.vp .play{width:40px;height:40px;background:none;color:var(--vp-t);position:relative}
+.vp .play svg{width:17px;height:17px}
+.vp .pl-vol{position:static;width:auto;display:flex;align-items:center;gap:4px}
+.vp .vol-wrap{position:static;width:104px;height:40px;opacity:1;visibility:visible;transform:none;background:none;border:0;box-shadow:none;border-radius:0;transition:none}
+.vp .vol-wrap::before{display:none}
+.vp .vol{position:static;transform:none;width:100%;height:40px}
+.vp .vol::-webkit-slider-runnable-track{background:linear-gradient(90deg,#fff var(--v),rgba(255,255,255,.2) var(--v))}
+.vp .vol::-moz-range-track{background:linear-gradient(90deg,#fff var(--v),rgba(255,255,255,.2) var(--v))}
+.vp .vol::-webkit-slider-thumb{background:#fff}
+.vp .vol::-moz-range-thumb{background:#fff}
+.vp .time{font:400 13px "DM Mono",monospace;color:var(--vp-m);margin-left:10px;white-space:nowrap;min-width:0}
+.vp .time span:first-child{color:var(--vp-t)}
+.vp-sp{flex:1}
+.vp .skip.muted .v-on,.vp .vb.muted .v-on{display:none}
+.vp .vb.muted .v-off{display:block}
+.vp .v-on,.vp .v-off{width:20px;height:20px}
+.vp.broken .vp-ctrl,.vp.broken .pl-row{opacity:.4;pointer-events:none}
+@media (hover:none),(max-width:719px){.vp .vol-wrap{display:none}}
+@media (max-width:719px){
+  .vp-screen{height:210px}
+  .vp .art{width:64px;height:64px;margin-top:-30px}
+  .vp .art.has-cover{width:84px;height:84px}
+  .vp-sub{bottom:14px}
+  .vp-sub span{font-size:16px}
+  .vp-sub span.idle{font-size:19px}
+  .vp-ctrl{padding:4px 6px 10px}
+  .vp .time{margin-left:6px;font-size:12px}
+}
 /* reactive page */
 .progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;z-index:60;pointer-events:none}
 .grid>.tile::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity 300ms var(--ease-out);background:radial-gradient(440px circle at var(--mx,50%) var(--my,50%),rgba(var(--glow),.2),rgba(var(--glow),.07) 45%,transparent 72%)}
@@ -560,8 +638,8 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
 
 
 .hero h1 .w{display:inline-block;white-space:nowrap}
-.hero h1 .lt{position:relative;display:inline-block;animation:nameRipple 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*-.16s)}
-.hero h1 .lt::after{content:attr(data-a);position:absolute;left:0;right:0;top:.03em;text-align:center;font-size:.8em;line-height:1;color:transparent;pointer-events:none;animation:nameMark 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*-.16s)}
+.hero h1 .lt{position:relative;display:inline-block;animation:nameRipple 4.2s ease-in-out 3;animation-delay:calc(var(--i)*-.16s)}
+.hero h1 .lt::after{content:attr(data-a);position:absolute;left:0;right:0;top:.03em;text-align:center;font-size:.8em;line-height:1;color:transparent;pointer-events:none;animation:nameMark 4.2s ease-in-out 3;animation-delay:calc(var(--i)*-.16s)}
 .hero h1 .lt.tall::after{top:-.17em}
 @keyframes nameRipple{0%,100%{color:var(--text)}35%{color:var(--accent)}55%{color:var(--text)}}
 @keyframes nameMark{0%,29.5%{color:transparent}35%{color:var(--accent)}40.5%,100%{color:transparent}}
@@ -626,12 +704,12 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
     <div class="themes" id="themes">
       <button class="themes-btn" id="themesBtn" type="button" aria-label="Choose colour theme" aria-haspopup="true" aria-expanded="false" aria-controls="themesList"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5c0-3.9-4-7.2-9-7.2z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.2" r="1"/><circle cx="14.5" cy="7.2" r="1"/></svg><span class="cur" aria-hidden="true"></span></button>
       <div class="themes-list" id="themesList" role="group" aria-label="Colour theme">
-      <button class="sw" type="button" data-t="light" aria-label="Light theme" aria-pressed="false"><i style="background:linear-gradient(135deg,#E9EEF1 50%,#FF611B 50%)"></i></button>
-      <button class="sw" type="button" data-t="dark" aria-label="Dark theme" aria-pressed="false"><i style="background:linear-gradient(135deg,#151516 50%,#FF7A3D 50%)"></i></button>
-      <button class="sw" type="button" data-t="graphite" aria-label="Graphite theme" aria-pressed="false"><i style="background:#E2B66E"></i></button>
-      <button class="sw" type="button" data-t="dusk" aria-label="Dusk theme" aria-pressed="false"><i style="background:#8FE3C3"></i></button>
-      <button class="sw" type="button" data-t="lichen" aria-label="Lichen theme" aria-pressed="false"><i style="background:#2D6A4F"></i></button>
-      <button class="sw" type="button" data-t="porcelain" aria-label="Porcelain theme" aria-pressed="false"><i style="background:#7A2E66"></i></button>
+      <button class="sw" type="button" data-t="sky" aria-label="Sky theme" aria-pressed="false"><i style="background:linear-gradient(135deg,#EAF0F7 50%,#2F6BFF 50%)"></i></button>
+      <button class="sw" type="button" data-t="sand" aria-label="Sand theme" aria-pressed="false"><i style="background:linear-gradient(135deg,#EFE9DF 50%,#C4572E 50%)"></i></button>
+      <button class="sw" type="button" data-t="ocean" aria-label="Ocean theme" aria-pressed="false"><i style="background:linear-gradient(135deg,#0A1119 50%,#5DB8FF 50%)"></i></button>
+      <button class="sw" type="button" data-t="moss" aria-label="Moss theme" aria-pressed="false"><i style="background:linear-gradient(135deg,#0C130F 50%,#86D99A 50%)"></i></button>
+      <button class="sw" type="button" data-t="violet" aria-label="Violet theme" aria-pressed="false"><i style="background:linear-gradient(135deg,#110E1A 50%,#B9A1FF 50%)"></i></button>
+      <button class="sw" type="button" data-t="graphite" aria-label="Gold theme" aria-pressed="false"><i style="background:linear-gradient(135deg,#0E0E0F 50%,#E2B66E 50%)"></i></button>
       <button class="sw" type="button" data-t="red" aria-label="Red theme" aria-pressed="false"><i style="background:linear-gradient(135deg,#130A0B 50%,#FF4D4D 50%)"></i></button>
       </div>
     </div>
@@ -646,7 +724,7 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
           <a class="pill" href="#contact"><span class="dot" aria-hidden="true"></span>Open to APM &amp; product analyst roles</a>
         </div>
         <div style="margin-top:48px">
-          <span class="label">Product · Data · AI</span>
+          <span class="label">Product · Data</span>
           <h1 id="name" aria-label="Rajveer Singh"><span class="w"><span class="lt" aria-hidden="true" style="--i:0">R</span><span class="lt" aria-hidden="true" style="--i:1">a</span><span class="lt" aria-hidden="true" style="--i:2">j</span><span class="lt" aria-hidden="true" style="--i:3">v</span><span class="lt" aria-hidden="true" style="--i:4">e</span><span class="lt" aria-hidden="true" style="--i:5">e</span><span class="lt" aria-hidden="true" style="--i:6">r</span></span> <span class="w"><span class="lt" aria-hidden="true" style="--i:7">S</span><span class="lt" aria-hidden="true" style="--i:8">i</span><span class="lt" aria-hidden="true" style="--i:9">n</span><span class="lt" aria-hidden="true" style="--i:10">g</span><span class="lt" aria-hidden="true" style="--i:11">h</span></span></h1>
           <p class="one">I find where users <span class="serif ul">drop off<svg viewBox="0 0 100 6" aria-hidden="true"><path pathLength="1" d="M1 4 Q13 .5 25 3.5 T50 3.5 T75 3.5 T99 2.5"/></svg></span>, then build the fix.</p>
           <p class="small">NIT Delhi ECE '26. Product at PlaySuper and WizCommerce, data at Corporate Cruise.</p>
@@ -674,7 +752,7 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
 
       <div class="tile metric m1" tabindex="0" role="button" aria-describedby="hint-m1">
         <span class="label">Impact</span>
-        <div><b class="fl" data-v="115 / week">115 / week</b><p>underpriced rentals flagged by my live deal finder</p></div>
+        <div><b class="fl" data-v="115 / week">115 / week</b><p>underpriced rentals my deal finder spots every week</p></div>
       <span class="sr" id="hint-m1">Activate to replay the flip animation.</span></div>
       <div class="tile metric m2" tabindex="0" role="button" aria-describedby="hint-m2">
         <span class="label">Scale</span>
@@ -733,14 +811,14 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
             <h4>Challenge</h4><div><p>CSMs spent about 35 minutes before every client call digging through HubSpot, Jira, Gmail and Gong.</p></div>
             <h4>Users</h4><div><p>4 CSMs and their lead.</p></div>
             <h4>What I did</h4><div><ul>
-              <li>v1 posted AI updates into Slack. It was too noisy.</li>
-              <li>I sat with the CSMs and asked what they check in the 5 minutes before a call.</li>
-              <li>I rebuilt it as a pre-call brief and a client-health dashboard across 71 client domains, with LLM sentiment scoring and a risk leaderboard.</li>
-              <li>I added a data-cleaning step for missing fields and automatic Google token refresh.</li></ul></div>
-            <h4>Key decision</h4><div><p>Fewer, better signals over more data.</p></div>
+              <li>The first version posted automatic client updates into Slack. There were too many, so nobody read them.</li>
+              <li>I sat with the CSMs and asked one question: what do you check in the 5 minutes before a call?</li>
+              <li>I rebuilt it around that answer: a one-page brief before each call, plus a health dashboard for all 71 clients that shows how each one is feeling and which accounts are at risk.</li>
+              <li>I fixed the boring parts that break trust: missing CRM fields and logins that expired overnight.</li></ul></div>
+            <h4>Key decision</h4><div><p>Show less, but show what matters before a call.</p></div>
             <h4>Impact</h4><div><div class="pull"><div><b>35 → 4</b><span>minutes of prep per account</span></div><div><b>4 of 4</b><span>CSMs use it daily</span></div></div></div>
-            <h4>What I owned</h4><div><p>Discovery with the CSMs, the v1 to v2 product decision, and the build.</p></div>
-            <h4>Next</h4><div><p>Proactive alerts for at-risk accounts.</p></div>
+            <h4>What I owned</h4><div><p>Talking to the CSMs, deciding to scrap the first version, and building the second.</p></div>
+            <h4>Next</h4><div><p>A heads-up when an account starts slipping, before anyone has to look.</p></div>
             <h4>Links</h4><div class="links"><a href="https://csm-hub-seven.vercel.app/" target="_blank" rel="noopener">Live app</a></div>
           </div>
           <div class="study-foot"><button type="button" data-close="1">Close case</button><button type="button" data-next="2">Next case →</button></div>
@@ -752,13 +830,13 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
             <div><span>Timeline</span>Aug 2026</div><div><span>Tools</span>Python, Playwright, SQLite, XGBoost, Streamlit, GitHub Actions</div>
           </div>
           <div class="sec">
-            <h4>Overview</h4><div><p>A weekly pipeline that scrapes about 1,500 listings across 40 localities, predicts fair rent with XGBoost and flags underpriced deals on a live app. A deal is a listing priced at least 15% below its predicted rent.</p></div>
+            <h4>Overview</h4><div><p>A weekly pipeline that scrapes about 1,500 listings across 40 localities, predicts a fair rent for each one and flags the underpriced ones on a live app. A deal is a listing priced at least 15% below its predicted rent.</p></div>
             <h4>Challenge</h4><div><p>Renters can't tell if a listing is fairly priced.</p></div>
-            <h4>What I did</h4><div><p>Built the scrape, price model and flagging pipeline end to end, and shipped it as a live app that refreshes every week.</p></div>
+            <h4>What I did</h4><div><p>Built everything end to end: collecting listings, the pricing model and the deal flags. It refreshes itself every week.</p></div>
             <h4>Key decisions</h4><div><ul>
-              <li>Regex beat Gemini Flash for field extraction (90.2% vs 89.2%, about 2,700x faster, free), so regex shipped.</li>
-              <li>I caught a "57% deal" that was 30 km away, and fixed locality tagging to protect trust.</li></ul></div>
-            <h4>Impact</h4><div><div class="pull"><div><b>115</b><span>deals flagged per week</span></div><div><b>23.1%</b><span>MAPE, down from about 33%</span></div><div><b>39 → 1,566</b><span>unique listings after fixing a location bug</span></div></div></div>
+              <li>Simple text rules read listing details as accurately as an AI model (90.2% vs 89.2%), about 2,700x faster and for free. The simple version shipped.</li>
+              <li>I caught a "57% off" deal that was really 30 km away and fixed how areas are tagged. One bad deal would make people stop trusting the rest.</li></ul></div>
+            <h4>Impact</h4><div><div class="pull"><div><b>115</b><span>deals flagged per week</span></div><div><b>23.1%</b><span>average pricing error, down from about 33%</span></div><div><b>39 → 1,566</b><span>unique listings after I found and fixed a location bug</span></div></div></div>
             <h4>Links</h4><div class="links"><a href="https://bengaluru-renter-copilot-mutz7yduhghtw54edjhquq.streamlit.app" target="_blank" rel="noopener">Live app</a><a href="https://github.com/rajveer-2004/bengaluru-renter-copilot" target="_blank" rel="noopener">GitHub</a></div>
           </div>
           <div class="study-foot"><button type="button" data-close="2">Close case</button><button type="button" data-next="3">Next case →</button></div>
@@ -789,9 +867,24 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
         <span class="label" id="exp-h">Experience</span>
         <dl>
           <div class="lrow"><dt>Roles</dt><dd><ul>
-            <li>Product Associate Intern, PlaySuper<em>Gurgaon · From Nov 2026</em><p class="small" style="margin-top:6px">Working on the in-game store across data, product and experiments.</p></li>
-            <li>Product Management Intern, WizCommerce<em>Bengaluru · Apr–Jul 2026</em><p class="small" style="margin-top:6px">Built CSM Hub, cutting call prep from 35 to 4 minutes. Ran UAT for 3 US client go-lives (424 test cases).</p></li>
-            <li>Data Analyst Intern, Corporate Cruise<em>New Delhi · Jun–Aug 2025</em><p class="small" style="margin-top:6px">A 15% SLA lag traced to 2 bottlenecks. Automated KPI reports (−40% prep, 100% accuracy over 8 weeks).</p></li>
+            <li class="role now"><span class="rt">Product Associate Intern, PlaySuper <b class="now-tag">Now</b></span><em>Gurgaon · Nov 2026 – present</em>
+              <p class="small">PlaySuper puts real stores inside mobile games, so players can buy products and gift cards without leaving the game. I work with the founding and product team on that store.</p>
+              <ul class="pts">
+                <li>Wrote the product spec for the store's new homepage, product list and product pages. The tech team is building it now.</li>
+                <li>Built the daily India and US report, game by game, that the team uses to spot drops early.</li>
+                <li>Called shoppers who left at payment. The biggest blocker wasn't price: people didn't believe they could really buy something through a game.</li>
+                <li>Turned that into fixes: a WhatsApp campaign for cash-on-delivery and ideas to build buyer trust.</li>
+              </ul></li>
+            <li class="role"><span class="rt">Product Management Intern, WizCommerce</span><em>Bengaluru · Apr – Jul 2026</em>
+              <ul class="pts">
+                <li>Built CSM Hub, an internal tool that cut client-call prep from 35 to 4 minutes. All 4 CSMs use it daily.</li>
+                <li>Tested and launched 3 US client stores on fixed deadlines (424 test cases, checkout first).</li>
+              </ul></li>
+            <li class="role"><span class="rt">Data Analyst Intern, Corporate Cruise</span><em>New Delhi · Jun – Aug 2025</em>
+              <ul class="pts">
+                <li>Traced a 15% delay in service deadlines to 2 bottlenecks.</li>
+                <li>Automated the weekly KPI reports: 40% less prep time, zero errors over 8 weeks.</li>
+              </ul></li>
           </ul></dd></div>
           <div class="lrow"><dt>Education</dt><dd>B.Tech ECE, NIT Delhi<em>2022–2026</em></dd></div>
           <div class="lrow"><dt>Awards (3)</dt><dd><ul>
@@ -805,11 +898,11 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
       <section class="tile how" aria-labelledby="how-h">
         <span class="label" id="how-h">How I work</span>
         <div class="acc"><button type="button" aria-expanded="false" aria-controls="a1" id="b1"><span><sup>01</sup>Talk to users first.</span><span class="pm" aria-hidden="true">+</span></button>
-          <div class="body" id="a1" role="region" aria-labelledby="b1"><p>CSM Hub's v1 was noisy. Asking what CSMs check before a call fixed it.</p></div></div>
+          <div class="body" id="a1" role="region" aria-labelledby="b1"><p>CSM Hub's first version was too noisy. One question to the CSMs fixed it: what do you check right before a call?</p></div></div>
         <div class="acc"><button type="button" aria-expanded="false" aria-controls="a2" id="b2"><span><sup>02</sup>Check the data before trusting it.</span><span class="pm" aria-hidden="true">+</span></button>
-          <div class="body" id="a2" role="region" aria-labelledby="b2"><p>A location bug meant only 39 of 513 listings in my first scrape were unique.</p></div></div>
-        <div class="acc"><button type="button" aria-expanded="false" aria-controls="a3" id="b3"><span><sup>03</sup>Use AI where it earns its place.</span><span class="pm" aria-hidden="true">+</span></button>
-          <div class="body" id="a3" role="region" aria-labelledby="b3"><p>Regex beat an LLM on accuracy, speed and cost.</p></div></div>
+          <div class="body" id="a2" role="region" aria-labelledby="b2"><p>In my first rent scrape, only 39 of 513 listings were real. The rest were copies caused by a location bug.</p></div></div>
+        <div class="acc"><button type="button" aria-expanded="false" aria-controls="a3" id="b3"><span><sup>03</sup>Use the simplest thing that works.</span><span class="pm" aria-hidden="true">+</span></button>
+          <div class="body" id="a3" role="region" aria-labelledby="b3"><p>For Renter's Copilot, plain text rules beat an AI model on accuracy, speed and cost.</p></div></div>
       </section>
 
       <div class="tile clock" tabindex="0" role="button" aria-pressed="false" aria-label="Local time. Activate to switch between New Delhi time and your own time zone.">
@@ -819,52 +912,58 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
         <p class="small" style="margin-top:8px">Probably debugging a SQL query. Say hi.</p>
       </div>
 
-      <section class="tile player" id="player" aria-label="Music player">
-        <span class="label">Now playing</span>
-        <p class="hook serif" id="hook"><span class="a">So you're not boreddddd.</span><span class="b">Now you're really not bored.</span></p>
-        <div class="pl-head">
+      <section class="tile player vp" id="player" aria-label="Music player">
+        <div class="vp-screen">
+          <div class="vp-top">
+            <span class="vp-now"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg>Now playing</span>
+            <button class="vb" id="cc" type="button" aria-pressed="true" aria-label="Hide lyrics"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M7 11h3M12.5 11H17M7 14.5h6M15.5 14.5H17"/></svg></button>
+          </div>
           <div class="art" aria-hidden="true">
             <svg class="disc" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23.5" fill="#0c1a21"/><circle cx="24" cy="24" r="20" fill="none" stroke="#fff" stroke-opacity=".09"/><circle cx="24" cy="24" r="16.5" fill="none" stroke="#fff" stroke-opacity=".09"/><circle cx="24" cy="24" r="13" fill="none" stroke="#fff" stroke-opacity=".09"/><path d="M8 24a16 16 0 0 1 16-16" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="24" r="9" fill="var(--accent)"/><circle cx="24" cy="24" r="9" fill="none" stroke="var(--teal)" stroke-width="1.4"/><circle cx="24" cy="24" r="2" fill="#0c1a21"/></svg>
             <img class="cover" alt="" hidden>
           </div>
-          <div class="pl-text"><div class="pl-title" id="pltitle">Music</div><div class="small" id="plartist"></div><div class="byline"><span class="serif">curated by</span> Rajveer</div></div>
+          <div class="bars" id="bars" aria-hidden="true"></div>
+          <p class="vp-sub" id="sub" aria-live="off"><span id="subtxt">So you're not boreddddd.</span></p>
         </div>
-        <div class="pl-ctrl">
-          <button class="skip" id="prev" type="button" aria-label="Previous track"><svg aria-hidden="true" viewBox="0 0 14 14"><path d="M11 2v10L4.8 7zM2.8 2h1.7v10H2.8z" fill="currentColor"/></svg></button>
-          <button class="play" id="play" type="button" aria-pressed="false" aria-label="Play or pause">
+        <div class="vp-meta">
+          <div class="pl-title" id="pltitle">Music</div>
+          <div class="vp-info"><span id="plartist"></span><span class="vp-dot" aria-hidden="true">·</span><span class="vp-pick"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3.2l2.6 5.5 6 .8-4.4 4.1 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.5l6-.8z" fill="currentColor"/></svg>Rajveer's pick</span><span class="vp-dot" aria-hidden="true">·</span><span id="trk"></span></div>
+        </div>
+        <div class="pl-row"><div class="bar" aria-hidden="true"><i id="fill"></i><b id="knob"></b></div></div>
+        <div class="vp-ctrl">
+          <button class="play vb" id="play" type="button" aria-pressed="false" aria-label="Play or pause">
             <svg class="tri" aria-hidden="true" viewBox="0 0 14 14"><path d="M3 1.5v11L12.5 7z" fill="currentColor"/></svg>
             <svg class="pause" aria-hidden="true" viewBox="0 0 14 14"><path d="M3 1.5h3v11H3zM8 1.5h3v11H8z" fill="currentColor"/></svg>
           </button>
-          <button class="skip" id="next" type="button" aria-label="Next track"><svg aria-hidden="true" viewBox="0 0 14 14"><path d="M3 2v10l6.2-5zM9.5 2h1.7v10H9.5z" fill="currentColor"/></svg></button>
-          <div class="bars" id="bars" aria-hidden="true"></div>
+          <button class="vb" id="rw" type="button" aria-label="Back 10 seconds"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 3.8v3.4h3.4"/></svg></button>
+          <button class="vb" id="ff" type="button" aria-label="Forward 10 seconds"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 3.8v3.4h-3.4"/></svg></button>
+          <div class="pl-vol">
+            <button class="vb" id="mute" type="button" aria-pressed="false" aria-label="Mute"><svg class="v-on" aria-hidden="true" viewBox="0 0 16 16"><path d="M2 6h2.6L8 3v10L4.6 10H2z" fill="currentColor"/><path d="M10.6 5.6a3.4 3.4 0 0 1 0 4.8M12.4 3.8a6 6 0 0 1 0 8.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><svg class="v-off" aria-hidden="true" viewBox="0 0 16 16"><path d="M2 6h2.6L8 3v10L4.6 10H2z" fill="currentColor"/><path d="M10.5 6l4 4M14.5 6l-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+            <div class="vol-wrap"><input class="vol" id="vol" type="range" min="0" max="100" value="80" aria-label="Volume"></div>
+          </div>
+          <span class="time"><span id="tcur">0:00</span> / <span id="tdur">0:00</span></span>
+          <span class="vp-sp"></span>
+          <button class="vb" id="prev" type="button" aria-label="Previous track"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6v12l-8.5-6zM6.5 6v12"/></svg></button>
+          <button class="vb" id="next" type="button" aria-label="Next track"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6v12l8.5-6zM17.5 6v12"/></svg></button>
         </div>
-        <div class="pl-row">
-          <span class="time" id="tcur">0:00</span>
-          <div class="bar" aria-hidden="true"><i id="fill"></i><b id="knob"></b></div>
-          <span class="time" id="tdur">0:00</span>
-        </div>
-        <div class="pl-vol">
-          <button class="skip" id="mute" type="button" aria-pressed="false" aria-label="Mute"><svg class="v-on" aria-hidden="true" viewBox="0 0 16 16"><path d="M2 6h2.6L8 3v10L4.6 10H2z" fill="currentColor"/><path d="M10.6 5.6a3.4 3.4 0 0 1 0 4.8M12.4 3.8a6 6 0 0 1 0 8.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><svg class="v-off" aria-hidden="true" viewBox="0 0 16 16"><path d="M2 6h2.6L8 3v10L4.6 10H2z" fill="currentColor"/><path d="M10.5 6l4 4M14.5 6l-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
-          <div class="vol-wrap"><input class="vol" id="vol" type="range" min="0" max="100" value="80" aria-label="Volume"></div>
-        </div>
-        <div class="lyrics empty" id="lyrics" aria-live="off"><ol id="lyr-list"></ol><p class="none">No lyrics for this track</p></div>
+        <div class="lyrics empty" id="lyrics" hidden><ol id="lyr-list"></ol><p class="none"></p></div>
       </section>
 
       <section class="tile more" aria-labelledby="more-h">
         <span class="label" id="more-h">More projects</span>
         <div class="rows">
-          <div class="proj"><span class="label">ML · Fintech</span><h3>Credit Risk and Fraud Detection</h3><p>XGBoost AUC 0.868 on 150K borrowers, 3 risk tiers with a 22x default-rate spread.</p><div class="links"><a href="https://github.com/rajveer-2004/credit-risk-fraud-detection" target="_blank" rel="noopener">GitHub →</a></div></div>
-          <div class="proj"><span class="label">AI · HR tech</span><h3>Veritas</h3><p>Interview-integrity platform. Alerts need 2+ independent signals.</p><div class="links"><a href="https://github.com/rajveer-2004/veritas" target="_blank" rel="noopener">GitHub →</a></div></div>
-          <div class="proj"><span class="label">AI · Fintech</span><h3>Zamp Nexus Analyzer</h3><p>Sales-tax exposure map with Gemini risk briefs.</p><div class="links"><a href="https://nexus-analyzer-wine.vercel.app/" target="_blank" rel="noopener">Live →</a><a href="https://github.com/rajveer-2004/nexus-analyzer" target="_blank" rel="noopener">GitHub →</a></div></div>
+          <div class="proj"><span class="label">Data · Fintech</span><h3>Credit Risk and Fraud Detection</h3><p>Sorts 150K borrowers into 3 risk groups. The riskiest group defaults 22x more often than the safest.</p><div class="links"><a href="https://github.com/rajveer-2004/credit-risk-fraud-detection" target="_blank" rel="noopener">GitHub →</a></div></div>
+          <div class="proj"><span class="label">Hiring · Trust</span><h3>Veritas</h3><p>Spots cheating in online interviews, and only raises a flag when two separate signals agree, so honest candidates aren't accused.</p><div class="links"><a href="https://github.com/rajveer-2004/veritas" target="_blank" rel="noopener">GitHub →</a></div></div>
+          <div class="proj"><span class="label">Tax · Fintech</span><h3>Zamp Nexus Analyzer</h3><p>A map of the US states where a business owes sales tax, with a short plain-English note on each.</p><div class="links"><a href="https://nexus-analyzer-wine.vercel.app/" target="_blank" rel="noopener">Live →</a><a href="https://github.com/rajveer-2004/nexus-analyzer" target="_blank" rel="noopener">GitHub →</a></div></div>
         </div>
       </section>
 
       <section class="tile skills" aria-labelledby="sk-h">
         <span class="label" id="sk-h">Skills</span>
         <dl>
-          <div><dt>Product</dt><dd>PRDs, user stories, UAT, funnels and event tracking, A/B testing, root cause analysis</dd></div>
-          <div><dt>Data</dt><dd>SQL, Python (pandas), Metabase, Power BI, Excel, XGBoost</dd></div>
-          <div><dt>Build</dt><dd>Claude Code and MCP agents, Gemini API, React, FastAPI, Supabase, Vercel</dd></div>
+          <div><dt>Product</dt><dd>PRDs, user stories, funnel analysis, event tracking, A/B tests, launch testing, user calls</dd></div>
+          <div><dt>Data</dt><dd>SQL, Python, Metabase, Power BI, Excel</dd></div>
+          <div><dt>Build</dt><dd>React, FastAPI, Supabase, Vercel, and AI coding tools to ship prototypes fast</dd></div>
         </dl>
       </section>
 
@@ -881,7 +980,7 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
 
     </div>
   </main>
-  <footer>© 2026 Rajveer Singh. Built by hand, with a little help from AI.</footer>
+  <footer>© 2026 Rajveer Singh · New Delhi</footer>
   <nav class="dock" id="dock" aria-label="Jump to section"><span class="goo" aria-hidden="true"><i class="blob a"></i><i class="blob b"></i></span><a href="#cases">Cases</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
 </div>
 
@@ -949,7 +1048,7 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
   });
 
   /* theme */
-  var THEMES=['light','dark','graphite','dusk','lichen','porcelain','red'];
+  var THEMES=['sky','sand','ocean','moss','violet','graphite','red'];
   var metaTC=document.querySelector('meta[name="theme-color"]');
   function effTheme(){var t=document.documentElement.getAttribute('data-theme');return t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}
   function syncMeta(){if(metaTC){var c=getComputedStyle(document.documentElement).getPropertyValue('--page').trim();if(c)metaTC.setAttribute('content',c)}}
@@ -1114,7 +1213,7 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
     $$('.metric,.clock,.case').forEach(function(t){
       t.addEventListener('pointermove',function(e){
         var r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-        t.style.setProperty('--rx',(-y*8)+'deg');t.style.setProperty('--ry',(x*8)+'deg');
+        t.style.setProperty('--rx',(-y*4)+'deg');t.style.setProperty('--ry',(x*4)+'deg');
       });
       t.addEventListener('pointerleave',function(){t.style.setProperty('--rx','0deg');t.style.setProperty('--ry','0deg')});
     });
@@ -1307,9 +1406,34 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
         lyr=r.lines;lyrSynced=r.synced;
         lyr.forEach(function(l){var li=document.createElement('li');li.textContent=l.s||'\u266A';lyrList.appendChild(li)});
         lyrBox.classList.toggle('plain',!lyrSynced);lyrBox.classList.remove('empty');
-        syncLyrics(true);
+        syncLyrics(true);subUpdate(true);
       }).catch(function(){});
     }
+    /* subtitles: the current synced lyric, shown like a film caption */
+    var subEl=$('#subtxt'),subLast=null,ccOn=true;
+    try{ccOn=localStorage.getItem('cc')!=='off'}catch(e){}
+    function subSet(txt,idle){
+      if(txt===subLast)return;subLast=txt;
+      subEl.textContent=txt;subEl.classList.toggle('idle',!!idle);
+      subEl.classList.remove('swap');void subEl.offsetWidth;subEl.classList.add('swap');
+    }
+    function subUpdate(force){
+      if(force)subLast=null;
+      var t=audio.currentTime||0;
+      if(audio.paused&&t<0.5)return subSet("So you're not boreddddd.",true);
+      if(lyrSynced&&lyr.length&&!lyrBox.classList.contains('empty')){
+        var i=-1;for(var k=0;k<lyr.length;k++){if(lyr[k].t<=t+0.15)i=k;else break}
+        var line=i>-1?lyr[i].s:'';
+        return subSet(line?'\u266A '+line+' \u266A':'\u266A','');
+      }
+      subSet(/instrumental/i.test(TRACKS[cur].title)?'[Instrumental]':'\u266A','');
+    }
+    var ccBtn=$('#cc');
+    function ccPaint(){player.classList.toggle('no-cc',!ccOn);ccBtn.setAttribute('aria-pressed',String(ccOn));ccBtn.setAttribute('aria-label',ccOn?'Hide lyrics':'Show lyrics')}
+    ccPaint();
+    ccBtn.addEventListener('click',function(){ccOn=!ccOn;try{localStorage.setItem('cc',ccOn?'on':'off')}catch(e){}ccPaint()});
+    $('#rw').addEventListener('click',function(){audio.currentTime=Math.max(0,(audio.currentTime||0)-10);draw()});
+    $('#ff').addEventListener('click',function(){if(audio.duration)audio.currentTime=Math.min(audio.duration-0.5,(audio.currentTime||0)+10);draw()});
     function syncLyrics(force){
       if(!lyrSynced||!lyr.length||lyrBox.classList.contains('empty'))return;
       var t=audio.currentTime||0,i=-1;
@@ -1327,7 +1451,7 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
       $('#fill').style.transform='scaleX('+p+')';$('#knob').style.transform='translateX('+(p*w)+'px)';
       $('#tcur').textContent=mmss(t*1000);$('#tdur').textContent=d?mmss(d*1000):'0:00';
       bar.setAttribute('aria-valuemax',Math.round(d));bar.setAttribute('aria-valuenow',Math.round(t));
-      syncLyrics();
+      syncLyrics();subUpdate();
     };
     for(var q=0;q<22;q++){var bi=document.createElement('i');bi.style.setProperty('--i',q);barsEl.appendChild(bi);bars.push(bi)}
     var paintBars=function(){
@@ -1358,7 +1482,7 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
       cur=(i+TRACKS.length)%TRACKS.length;wantPlay=!!play;audio.src=TRACKS[cur].src;
       var parts=TRACKS[cur].title.split(' - ');
       titleEl.textContent=parts.length>1?parts.slice(1).join(' - '):parts[0];
-      $('#plartist').textContent=parts.length>1?parts[0]:'';
+      $('#plartist').textContent=parts.length>1?parts[0]:'';$('#trk').textContent='Track '+(cur+1)+' of '+TRACKS.length;
       var cv=$('.cover'),art=$('.art');
       if(TRACKS[cur].cover){cv.src=TRACKS[cur].cover;cv.hidden=false;art.classList.add('has-cover')}else{cv.hidden=true;art.classList.remove('has-cover')}
       loadLyrics(TRACKS[cur].lrc);
@@ -1406,11 +1530,9 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
     var closeVol=function(){volBox.classList.remove('open')};
     var openVol=function(){volBox.classList.add('open');clearTimeout(vt);vt=setTimeout(closeVol,3500)};
     muteEl.addEventListener('click',function(){
-      if(touchUI&&!volBox.classList.contains('open')){openVol();return}
-      if(touchUI)openVol();
       audio.muted=!audio.muted;if(!audio.muted&&+volEl.value===0)volEl.value=60;setVol(+volEl.value)
     });
-    if(touchUI){
+    if(false){
       /* tap the speaker to reveal the slider, then slide up or down to set the level */
       var fromY=function(e){var r=volWrap.getBoundingClientRect();return Math.round((r.height*.88-(e.clientY-r.top))/(r.width*2)*100)};
       var dragging=null;
