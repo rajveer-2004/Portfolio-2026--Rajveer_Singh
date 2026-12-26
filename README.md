@@ -21,4 +21,4 @@ Then open http://localhost:8000. Lyrics do not load if you open the file directl
 
 ## Change the music
 
-Put the file in `audio/` and add a line to `SONGS` in `index.html`: artist, title, file number, and 1 if it has lyrics.
+Put the file in `audio/` and add a line to `TRACKS` in `index.html`.
