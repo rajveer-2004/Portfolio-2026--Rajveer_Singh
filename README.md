@@ -1,16 +1,23 @@
-# React + Vite
+# Rajveer Singh: portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A single-page portfolio in plain HTML, CSS and JavaScript. There is no build step.
 
-Currently, two official plugins are available:
+| Path | What it is |
+| --- | --- |
+| `index.html` | The whole site: markup, styles and scripts |
+| `resume.pdf` | The resume that the Resume buttons download |
+| `og-image.png` | The preview picture for shared links |
+| `audio/` | Songs for the player. Timed lyrics are in `audio/lyrics/` |
+| `vercel.json` | Vercel settings: serve this folder as it is |
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run it on your computer
 
-## React Compiler
+```
+python3 -m http.server 8000
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Then open http://localhost:8000. The page uses root paths, so do not open the file directly.
 
-## Expanding the ESLint configuration
+## Change the music
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Put the file in `audio/` and add a line to `TRACKS` in `index.html`.

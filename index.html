@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rajveer Singh | Product &amp; Data</title>
-<meta name="description" content="Rajveer Singh, NIT Delhi ECE '26. Product intern at PlaySuper and WizCommerce, data analyst intern at Corporate Cruise. Open to APM, product analyst and data analyst roles.">
+<meta name="description" content="Rajveer Singh, product associate intern at PlaySuper, NIT Delhi ECE '26. I work on a store inside mobile games: requirements, funnels and experiments. Open to APM and product analyst roles.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rajveer Singh | Product &amp; Data">
-<meta property="og:description" content="Product and data case studies: call prep cut from 35 to 4 minutes, 3 US client stores launched, and a live rent-deal finder. Open to APM and analyst roles.">
+<meta property="og:description" content="Product and data case studies: a rebuilt in-game store, checkout completion up about 7x, and call prep cut from 35 to 4 minutes. Open to APM and analyst roles.">
 <meta property="og:url" content="https://rajveers-portfolio-eta.vercel.app/">
 <meta property="og:image" content="https://rajveers-portfolio-eta.vercel.app/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -16,7 +16,7 @@
 <meta property="og:image:alt" content="Rajveer Singh, product and data portfolio: I find where users drop off, then build the fix.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Rajveer Singh","email":"mailto:221220050@nitdelhi.ac.in","url":"https://rajveers-portfolio-eta.vercel.app/","jobTitle":"Product and data analyst","alumniOf":"National Institute of Technology Delhi","sameAs":["https://www.linkedin.com/in/rajveersingh4u/","https://github.com/rajveer-2004"]}
+{"@context":"https://schema.org","@type":"Person","name":"Rajveer Singh","email":"mailto:221220050@nitdelhi.ac.in","url":"https://rajveers-portfolio-eta.vercel.app/","jobTitle":"Product Associate Intern","worksFor":{"@type":"Organization","name":"PlaySuper"},"alumniOf":"National Institute of Technology Delhi","sameAs":["https://www.linkedin.com/in/rajveersingh4u/","https://github.com/rajveer-2004"]}
 </script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23121213%22/%3E%3Cg fill=%22none%22 stroke=%22%23FF611B%22 stroke-width=%226%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M21 49V17h12a8.5 8.5 0 0 1 0 17H21M33 34l11 15%22/%3E%3C/g%3E%3Crect y=%2231%22 width=%2264%22 height=%222%22 fill=%22%23000%22 opacity=%22.43%22/%3E%3C/svg%3E" type="image/svg+xml">
@@ -365,17 +365,12 @@ footer{margin-top:24px;font-size:13px;color:var(--muted);text-align:center}
 .ba .hit{fill:var(--accent);fill-opacity:.22;stroke:var(--accent);stroke-width:1.5;transform-box:fill-box;transform-origin:center}
 .ba .ctr{fill:var(--accent)}
 .ba .cross{stroke:var(--muted);stroke-opacity:.45;stroke-width:1}
-.ba .blk{fill:var(--accent)}
-.ba .cut{fill:var(--teal);fill-opacity:0;stroke:var(--teal);stroke-width:1.2;stroke-dasharray:2.5 2.5}
 .funnel.run .arc{animation:baArc 900ms var(--ease-out) var(--d,100ms) both}
 .funnel.run .ring{animation:baFade 500ms var(--ease-out) 250ms both}
 .funnel.run .hit{animation:baShrink 900ms var(--ease-out) 900ms both}
-.funnel.run .blk{animation:baFade 300ms var(--ease-out) calc(var(--i)*60ms + 400ms) both}
-.funnel.run .cut{animation:baFade 300ms var(--ease-out) calc(var(--i)*60ms + 400ms) both,baCut 500ms var(--ease-out) 1300ms both}
 @keyframes baArc{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
 @keyframes baFade{from{opacity:0}to{opacity:1}}
 @keyframes baShrink{from{transform:scale(1.4286)}to{transform:scale(1)}}
-@keyframes baCut{from{fill-opacity:1}to{fill-opacity:0}}
 @media (max-width:719px){
   .ba{grid-template-columns:1fr;gap:16px}
   .ba-c{flex-direction:row;align-items:center;gap:16px}
@@ -712,6 +707,73 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
   .contact h2{font-size:36px}
   .meta{grid-template-columns:1fr 1fr}
 }
+
+/* hero bag: fills from the old level to the new one */
+.ba .bago{fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ba .lvl{fill:var(--accent);transform-box:fill-box;transform-origin:bottom;transform:scaleY(var(--f,1))}
+.ba .was{fill:var(--teal)}
+.funnel.run .lvl{animation:bagFill 1100ms var(--ease-out) 700ms both}
+.funnel.run .was{animation:baFade 500ms var(--ease-out) 150ms both}
+@keyframes bagFill{from{transform:scaleY(.143)}to{transform:scaleY(1)}}
+/* storefront tiles on case 01 */
+.viz .s{transform-box:fill-box;transform-origin:center;animation:vzShelf 4.8s var(--ease-out) infinite;animation-delay:calc(var(--i,0)*120ms)}
+@keyframes vzShelf{0%{opacity:0;transform:translateY(6px)}10%,84%{opacity:1;transform:none}94%,100%{opacity:0;transform:none}}
+.case .viz .s{animation-play-state:paused}.case.live .viz .s{animation-play-state:running}
+/* before and after bars */
+.lift{display:grid;gap:14px;margin-top:24px;max-width:560px}
+.lf{display:grid;grid-template-columns:168px 1fr 52px;gap:16px;align-items:center;font-size:14px}
+.lf i{display:block;height:18px;background:linear-gradient(var(--teal),var(--teal)) 0 0/var(--b) 7px no-repeat,linear-gradient(var(--accent),var(--accent)) 0 100%/var(--a) 7px no-repeat}
+.lf b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.lf.soft i{background:linear-gradient(var(--teal),var(--teal)) 0 0/var(--b) 7px no-repeat,repeating-linear-gradient(90deg,var(--accent) 0 5px,transparent 5px 8px) 0 100%/var(--a) 7px no-repeat}
+.lf.soft b{color:var(--muted)}
+.lk{margin-right:14px;white-space:nowrap}
+/* also at PlaySuper */
+.ship{grid-column:1/-1;margin-top:calc(var(--gap)*-1)}
+.study-foot button{padding:0}
+.rows3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px}
+.it{border-top:1px solid var(--line);padding:16px 0 22px}
+.it:nth-last-child(-n+3){padding-bottom:0}
+.it h3{font-size:20px;line-height:1.2;font-weight:600;margin:8px 0 6px}
+.it p{font-size:15px;color:var(--muted)}
+.st{display:inline-flex;align-items:center;gap:7px;font:400 11px/1.4 "DM Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;border:1.5px solid var(--muted)}
+.st.live{color:var(--accent-text)}.st.live::before{background:var(--accent);border-color:var(--accent)}
+.ship.go .it{animation:rowIn 650ms var(--ease-out) calc(var(--i,0)*70ms + 150ms) both}
+.it:nth-child(2){--i:1}.it:nth-child(3){--i:2}.it:nth-child(4){--i:3}.it:nth-child(5){--i:4}.it:nth-child(6){--i:5}
+.acc:nth-of-type(4),.proj:nth-child(4){--i:3}
+/* coin tile */
+.exp{grid-row:span 3}
+.coin{grid-column:6/13;display:flex;flex-direction:column}
+.coin-row{display:flex;align-items:center;gap:24px;margin:auto 0}
+.coin-btn{width:104px;height:104px;border-radius:50%;flex:none;position:relative;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform 160ms var(--ease-out)}
+.coin-btn:focus-visible{border-radius:50%}
+.coin-btn svg{width:100%;height:100%;display:block;transition:transform 420ms cubic-bezier(.3,1.6,.5,1)}
+.coin-btn:active{transform:scale(.92)}
+@media (hover:hover) and (pointer:fine){.coin-btn:hover svg{transform:rotate(-10deg) scale(1.04)}}
+.coin-btn:disabled{cursor:default}
+.plus{position:absolute;left:50%;top:0;font:500 14px "DM Mono",monospace;color:var(--accent-text);pointer-events:none;animation:plus 800ms var(--ease-out) both}
+@keyframes plus{from{opacity:1;transform:translate(-50%,-4px)}to{opacity:0;transform:translate(-50%,-34px)}}
+.coin-body{min-width:0;flex:1}
+.coin-name{font-size:17px;font-weight:500;margin-bottom:8px}
+.coin-price{display:flex;align-items:center;gap:14px}
+.coin-price s{color:var(--muted);font-size:15px}
+.coin-price .fl{font-size:32px;font-weight:600}
+.coin-price .fs{font-size:.7em;margin:0 .15em 0 0;color:var(--text)}
+.pips{display:flex;gap:5px;margin-top:14px;max-width:260px}
+.pips i{flex:1;height:4px;border-radius:4px;background:var(--inset);transition:background-color 240ms var(--ease-out)}
+.pips i.on{background:var(--accent)}
+.coin-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;min-height:60px}
+.claim{color:var(--accent-text);font-weight:500;min-height:44px;white-space:nowrap}
+.claim[hidden]{display:none}
+@media (max-width:1023px){.exp{grid-row:auto}.coin{grid-column:1/-1}.rows3{grid-template-columns:1fr 1fr}.it:nth-last-child(-n+3){padding-bottom:22px}.it:nth-last-child(-n+2){padding-bottom:0}}
+@media (max-width:719px){
+  .ship{order:5}.coin{order:7}
+  .coin,.ship{grid-column:1/-1}
+  .rows3{grid-template-columns:1fr}
+  .rows3 .it:nth-child(n){padding-bottom:20px}.rows3 .it:last-child{padding-bottom:0}
+  .lf{grid-template-columns:1fr 52px;gap:6px 12px}.lf span{grid-column:1/-1}
+  .coin-row{gap:18px}.coin-btn{width:88px;height:88px}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition-property:opacity!important;transition-duration:120ms!important}
@@ -753,9 +815,13 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
           <span class="label">Product · Data</span>
           <h1 id="name" aria-label="Rajveer Singh"><span class="w"><span class="lt" aria-hidden="true" style="--i:0">R</span><span class="lt" aria-hidden="true" style="--i:1">a</span><span class="lt" aria-hidden="true" style="--i:2">j</span><span class="lt" aria-hidden="true" style="--i:3">v</span><span class="lt" aria-hidden="true" style="--i:4">e</span><span class="lt" aria-hidden="true" style="--i:5">e</span><span class="lt" aria-hidden="true" style="--i:6">r</span></span> <span class="w"><span class="lt" aria-hidden="true" style="--i:7">S</span><span class="lt" aria-hidden="true" style="--i:8">i</span><span class="lt" aria-hidden="true" style="--i:9">n</span><span class="lt" aria-hidden="true" style="--i:10">g</span><span class="lt" aria-hidden="true" style="--i:11">h</span></span></h1>
           <p class="one">I find where users <span class="serif ul">drop off<svg viewBox="0 0 100 6" aria-hidden="true"><path pathLength="1" d="M1 4 Q13 .5 25 3.5 T50 3.5 T75 3.5 T99 2.5"/></svg></span>, then build the fix.</p>
-          <p class="small">NIT Delhi ECE '26. Product at PlaySuper and WizCommerce, data at Corporate Cruise.</p>
+          <p class="small">NIT Delhi ECE '26. At PlaySuper now, after WizCommerce and Corporate Cruise.</p>
         </div>
         <figure class="funnel ba" id="funnel" aria-label="Before and after results from three projects">
+          <div class="ba-c" data-ba="bag" tabindex="0" role="button" aria-label="Share of store checkouts completed: about 7 times higher after the fix. Activate to replay.">
+            <svg viewBox="0 0 80 80" aria-hidden="true"><defs><clipPath id="bagc"><path d="M16 26h48l4 43a5 5 0 0 1-5 5.5H17a5 5 0 0 1-5-5.5z"/></clipPath></defs><g clip-path="url(#bagc)"><rect class="lvl" x="8" y="25" width="64" height="50"/><rect class="was" x="8" y="67.6" width="64" height="8"/></g><path class="bago" d="M16 26h48l4 43a5 5 0 0 1-5 5.5H17a5 5 0 0 1-5-5.5z"/><path class="bago" d="M28 33V18a12 12 0 0 1 24 0v15"/></svg><i class="scr" aria-hidden="true"><b></b></i>
+            <div><strong><span class="v">1 → ~7<small>×</small></span><span class="lv" aria-hidden="true"><span>~7</span><small>×</small></span></strong><p>Checkouts completed<span>PlaySuper</span></p></div>
+          </div>
           <div class="ba-c" data-ba="dial" tabindex="0" role="button" aria-label="Call prep per account: 35 minutes before, 4 minutes after. Activate to replay.">
             <svg viewBox="0 0 80 80" aria-hidden="true"><circle class="trk" cx="40" cy="40" r="32"/><line class="tk" x1="40.0" y1="19.0" x2="40.0" y2="14.5"/><line class="tk" x1="50.5" y1="21.8" x2="52.0" y2="19.2"/><line class="tk" x1="58.2" y1="29.5" x2="60.8" y2="28.0"/><line class="tk" x1="61.0" y1="40.0" x2="65.5" y2="40.0"/><line class="tk" x1="58.2" y1="50.5" x2="60.8" y2="52.0"/><line class="tk" x1="50.5" y1="58.2" x2="52.0" y2="60.8"/><line class="tk" x1="40.0" y1="61.0" x2="40.0" y2="65.5"/><line class="tk" x1="29.5" y1="58.2" x2="28.0" y2="60.8"/><line class="tk" x1="21.8" y1="50.5" x2="19.2" y2="52.0"/><line class="tk" x1="19.0" y1="40.0" x2="14.5" y2="40.0"/><line class="tk" x1="21.8" y1="29.5" x2="19.2" y2="28.0"/><line class="tk" x1="29.5" y1="21.8" x2="28.0" y2="19.2"/><circle class="arc bf" cx="40" cy="40" r="32" pathLength="60" stroke-dasharray="35 60" style="--len:35" transform="rotate(-90 40 40)"/><circle class="arc after" cx="40" cy="40" r="32" pathLength="60" stroke-dasharray="4 60" style="--len:4;--d:900ms" transform="rotate(-90 40 40)"/><line class="hand" x1="40" y1="40" x2="40" y2="19" transform="rotate(24 40 40)"/><circle class="ctr" cx="40" cy="40" r="2.5"/></svg><i class="scr" aria-hidden="true"><b></b></i>
             <div><strong><span class="v">35 → 4<small>min</small></span><span class="lv" aria-hidden="true"><span>4</span><small>min</small></span></strong><p>Call prep per account<span>CSM Hub</span></p></div>
@@ -763,10 +829,6 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
           <div class="ba-c" data-ba="target" tabindex="0" role="button" aria-label="Rent prediction error: about 33 percent before, 23.1 percent after. Activate to replay.">
             <svg viewBox="0 0 80 80" aria-hidden="true"><line class="cross" x1="40" y1="4" x2="40" y2="76"/><line class="cross" x1="4" y1="40" x2="76" y2="40"/><circle class="ring" cx="40" cy="40" r="33"/><circle class="hit after" cx="40" cy="40" r="23.1"/><circle class="ctr" cx="40" cy="40" r="2.5"/></svg><i class="scr" aria-hidden="true"><b></b></i>
             <div><strong><span class="v">~33 → 23.1<small>%</small></span><span class="lv" aria-hidden="true"><span>23.1</span><small>%</small></span></strong><p>Rent prediction error<span>Renter's Copilot</span></p></div>
-          </div>
-          <div class="ba-c" data-ba="blocks" tabindex="0" role="button" aria-label="KPI report prep time: 40 percent less after automation. Activate to replay.">
-            <svg viewBox="0 0 80 80" aria-hidden="true"><rect class="blk after" style="--i:0" x="8" y="62" width="30" height="11" rx="3.5"/><rect class="blk after" style="--i:1" x="41" y="62" width="30" height="11" rx="3.5"/><rect class="blk after" style="--i:2" x="8" y="48" width="30" height="11" rx="3.5"/><rect class="blk after" style="--i:3" x="41" y="48" width="30" height="11" rx="3.5"/><rect class="blk after" style="--i:4" x="8" y="34" width="30" height="11" rx="3.5"/><rect class="blk after" style="--i:5" x="41" y="34" width="30" height="11" rx="3.5"/><rect class="cut" style="--i:6" x="8" y="20" width="30" height="11" rx="3.5"/><rect class="cut" style="--i:7" x="41" y="20" width="30" height="11" rx="3.5"/><rect class="cut" style="--i:8" x="8" y="6" width="30" height="11" rx="3.5"/><rect class="cut" style="--i:9" x="41" y="6" width="30" height="11" rx="3.5"/></svg><i class="scr" aria-hidden="true"><b></b></i>
-            <div><strong><span class="v">−40<small>%</small></span><span class="lv" aria-hidden="true"><span>−40</span><small>%</small></span></strong><p>KPI report prep time<span>Corporate Cruise</span></p></div>
           </div>
           <figcaption><span><i class="k"></i>Before</span><span><i class="k a"></i>After the fix</span><span>Real results</span><button class="replay" id="replay" type="button">Replay</button></figcaption>
         </figure>
@@ -777,20 +839,44 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
       </section>
 
       <div class="tile metric m1" tabindex="0" role="button" aria-describedby="hint-m1">
-        <span class="label">Impact</span>
-        <div><b class="fl" data-v="115 / week">115 / week</b><p>underpriced rentals my deal finder spots every week</p></div>
+        <span class="label">Pace</span>
+        <div><b class="fl" data-v="7 PRDs">7 PRDs</b><p>written in my first 6 weeks at PlaySuper</p></div>
       <span class="sr" id="hint-m1">Activate to replay the flip animation.</span></div>
       <div class="tile metric m2" tabindex="0" role="button" aria-describedby="hint-m2">
-        <span class="label">Scale</span>
-        <div><b class="fl" data-v="424">424</b><p>UAT test cases across 3 US client launches</p></div>
+        <span class="label">Side project</span>
+        <div><b class="fl" data-v="115">115</b><p>underpriced rentals flagged a week</p></div>
       <span class="sr" id="hint-m2">Activate to replay the flip animation.</span></div>
 
       <h2 class="sr">Case studies</h2>
 
       <article class="tile case feat" id="cases">
         <button type="button" aria-expanded="false" aria-controls="study-1" data-case="1">
+          <svg class="viz" viewBox="0 0 72 40" aria-hidden="true"><rect class="s" style="--i:0" x="6" y="0" width="60" height="9" rx="3" fill="var(--accent)"/><rect class="s" style="--i:1" x="6" y="13" width="17" height="12" rx="3" fill="var(--inset)"/><rect class="s" style="--i:2" x="27.5" y="13" width="17" height="12" rx="3" fill="var(--inset)"/><rect class="s" style="--i:3" x="49" y="13" width="17" height="12" rx="3" fill="var(--inset)"/><rect class="s" style="--i:4" x="6" y="29" width="17" height="11" rx="3" fill="var(--inset)"/><rect class="s" style="--i:5" x="27.5" y="29" width="17" height="11" rx="3" fill="var(--inset)"/><rect class="s" style="--i:6" x="49" y="29" width="17" height="11" rx="3" fill="var(--accent)"/></svg>
+          <span class="label">Case 01/05 · 2026</span>
+          <span class="small">Requirements · Tracking · Launch</span>
+          <h3>In-game store <span class="serif">(PlaySuper)</span></h3>
+          <span class="prob">Players shop for real products inside mobile games. The store needed a full rebuild.</span>
+          <span class="head"><small>First PRD to live</small>17 days</span>
+          <span class="read">Read case <span class="ar">→</span></span>
+        </button>
+      </article>
+
+      <article class="tile case">
+        <button type="button" aria-expanded="false" aria-controls="study-2" data-case="2">
+          <svg class="viz" viewBox="0 0 72 40" aria-hidden="true"><path d="M2 6H18L30 34H70" fill="none" stroke="var(--muted)" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="2 4" stroke-linecap="round"/><path class="c" style="--i:0" pathLength="1" d="M2 6H18L30 34H40L68 8"/></svg>
+          <span class="label">Case 02/05 · 2026</span>
+          <span class="small">Funnel analysis · User calls · Payments</span>
+          <h3>Checkout recovery <span class="serif">(PlaySuper)</span></h3>
+          <span class="prob">Players reached checkout, then left. I had to find out why.</span>
+          <span class="head"><small>Headline</small>~7× completion</span>
+          <span class="read">Read case <span class="ar">→</span></span>
+        </button>
+      </article>
+
+      <article class="tile case">
+        <button type="button" aria-expanded="false" aria-controls="study-3" data-case="3">
           <svg class="viz" viewBox="0 0 72 40" aria-hidden="true"><rect class="x" x="0" y="6" width="72" height="8" rx="4" fill="var(--inset)"/><rect class="x" x="0" y="26" width="7" height="8" rx="3.5" fill="var(--accent)"/></svg>
-          <span class="label">Case 01/03 · 2026</span>
+          <span class="label">Case 03/05 · 2026</span>
           <span class="small">Discovery · Internal tool · AI</span>
           <h3>CSM Hub <span class="serif">(WizCommerce)</span></h3>
           <span class="prob">Customer Success Managers spent about 35 minutes before every client call digging through four tools.</span>
@@ -801,9 +887,9 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
       </article>
 
       <article class="tile case">
-        <button type="button" aria-expanded="false" aria-controls="study-2" data-case="2">
+        <button type="button" aria-expanded="false" aria-controls="study-4" data-case="4">
           <svg class="viz" viewBox="0 0 72 40" aria-hidden="true"><circle class="d" style="--i:0" cx="6" cy="8" r="3" fill="var(--inset)"/><circle class="d" style="--i:1" cx="24" cy="14" r="3" fill="var(--inset)"/><circle class="d" style="--i:2" cx="40" cy="6" r="3" fill="var(--inset)"/><circle class="d" style="--i:3" cx="58" cy="12" r="3" fill="var(--inset)"/><circle class="d" style="--i:4" cx="12" cy="28" r="3" fill="var(--inset)"/><circle class="d" style="--i:5" cx="34" cy="32" r="3" fill="var(--inset)"/><circle class="d" style="--i:6" cx="52" cy="30" r="3" fill="var(--inset)"/><circle class="d" style="--i:7" cx="66" cy="36" r="3" fill="var(--inset)"/><circle class="d" style="--i:8" cx="30" cy="20" r="3.5" fill="var(--accent)"/><circle class="d" style="--i:9" cx="62" cy="22" r="3.5" fill="var(--accent)"/></svg>
-          <span class="label">Case 02/03 · 2026</span>
+          <span class="label">Case 04/05 · 2026</span>
           <span class="small">Data · ML · Live product</span>
           <h3>Bengaluru <span class="serif">Renter's Copilot</span></h3>
           <span class="prob">Renters can't tell if a listing is fairly priced.</span>
@@ -814,9 +900,9 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
       </article>
 
       <article class="tile case">
-        <button type="button" aria-expanded="false" aria-controls="study-3" data-case="3">
+        <button type="button" aria-expanded="false" aria-controls="study-5" data-case="5">
           <svg class="viz" viewBox="0 0 72 40" aria-hidden="true"><circle cx="9" cy="20" r="8" fill="none" stroke="var(--line)" stroke-width="1.5"/><path class="c" style="--i:0" pathLength="1" d="M4 20 l3 3 l5.5 -6"/><circle cx="36" cy="20" r="8" fill="none" stroke="var(--line)" stroke-width="1.5"/><path class="c" style="--i:1" pathLength="1" d="M31 20 l3 3 l5.5 -6"/><circle cx="63" cy="20" r="8" fill="none" stroke="var(--line)" stroke-width="1.5"/><path class="c" style="--i:2" pathLength="1" d="M58 20 l3 3 l5.5 -6"/></svg>
-          <span class="label">Case 03/03 · 2026</span>
+          <span class="label">Case 05/05 · 2026</span>
           <span class="small">UAT · Requirements · Launch</span>
           <h3>WizCommerce <span class="serif">launch readiness</span></h3>
           <span class="prob">Three US client stores going live on fixed deadlines.</span>
@@ -827,9 +913,62 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
 
       <div class="studies">
 
-        <section class="study" id="study-1" hidden aria-label="CSM Hub case study"><div><div class="study-in">
+        <section class="study" id="study-1" hidden aria-label="In-game store case study"><div><div class="study-in">
           <div class="meta">
-            <div><span>Index</span>01/03</div><div><span>Role</span>Product Management Intern</div>
+            <div><span>Index</span>01/05</div><div><span>Role</span>Product Associate Intern</div>
+            <div><span>Timeline</span>Nov–Dec 2026</div><div><span>Tools</span>Figma, Metabase, SQL, Jira, Claude</div>
+          </div>
+          <div class="sec">
+            <h4>Overview</h4><div><p>PlaySuper puts a store inside mobile games. Players earn coins as they play, use them as a discount, and pay the rest for real products. I wrote the requirements for the new home, listing and product pages.</p></div>
+            <h4>Challenge</h4><div><p>One store has to work for new and returning players, in India and in the US, across many games. It also has to be measurable from the first day.</p></div>
+            <h4>What I did</h4><div><ul>
+              <li>Wrote the PRDs section by section, with user stories, acceptance criteria and edge cases.</li>
+              <li>Mapped 45 taps and views on the homepage to analytics events before the build started.</li>
+              <li>Wrote the ranking rules for product tags such as Trending and Bestseller.</li>
+              <li>Raised 3 launch blockers and wrote the QA checklist for go-live.</li>
+              <li>Adapted the store for the US: same layout and logic, with US brand banners.</li></ul></div>
+            <h4>Key decision</h4><div><p>One tag per product, ranked in one category only. A product then shows the same tag everywhere, and players can trust it.</p></div>
+            <h4>Impact</h4><div>
+              <div class="pull"><div><b>17 days</b><span>from first PRD to live in India and the US</span></div></div>
+              <div class="lift" role="img" aria-label="India, after launch compared with before: visitors who opened a product page up 16 percent, search use up 43 percent, daily paid orders up 40 percent as an early signal.">
+                <div class="lf"><span>Opened a product page</span><i style="--b:66.7%;--a:77.3%"></i><b>+16%</b></div>
+                <div class="lf"><span>Used search</span><i style="--b:66.7%;--a:95.3%"></i><b>+43%</b></div>
+                <div class="lf soft"><span>Paid orders a day</span><i style="--b:66.7%;--a:93.3%"></i><b>+40%</b></div>
+              </div>
+              <p class="cov-note"><span class="lk"><i class="k"></i>Before</span><span class="lk"><i class="k a"></i>After</span>India, 5 days before and 5 days after launch, at the same traffic.</p>
+              <p class="cov-note">The orders number is an early signal, not a win yet (p ≈ 0.13). It also overlaps with the checkout change in case 02.</p></div>
+            <h4>What I owned</h4><div><p>Requirements, tracking plan, tag logic and launch checklist. PlaySuper's design, engineering and QA teams designed, built and tested the store.</p></div>
+            <h4>Next</h4><div><p>Repeat the comparison on 14 days of data.</p></div>
+          </div>
+          <div class="study-foot"><button type="button" data-close="1">Close case</button><button type="button" data-next="2">Next case →</button></div>
+        </div></div></section>
+
+        <section class="study" id="study-2" hidden aria-label="Checkout recovery case study"><div><div class="study-in">
+          <div class="meta">
+            <div><span>Index</span>02/05</div><div><span>Role</span>Product Associate Intern</div>
+            <div><span>Timeline</span>Nov–Dec 2026</div><div><span>Tools</span>Metabase, SQL, phone calls, Jira</div>
+          </div>
+          <div class="sec">
+            <h4>Overview</h4><div><p>Orders in India fell hard after cash on delivery became limited. I looked for the reason, then helped to bring buyers back.</p></div>
+            <h4>Challenge</h4><div><p>In a dashboard, a failed payment and a player who leaves look the same. The fix for each one is different.</p></div>
+            <h4>What I did</h4><div><ul>
+              <li>Separated drop-offs from failures. In a 3-day sample, about 1 in 100 orders was a real payment failure. Most players left before payment started.</li>
+              <li>Called players who started a payment and did not finish it.</li>
+              <li>Wrote the change for a new cash-on-delivery rule: a lower minimum order and no extra fee.</li>
+              <li>Specified a store banner that tells players about the rule. The team designed, built and shipped it the same day.</li></ul></div>
+            <h4>Key insight</h4><div><p>The payment gateway was not the main problem. Many players did not believe that a game could sell them a real product. This was a trust problem.</p></div>
+            <h4>Impact</h4><div><div class="pull"><div><b>~7×</b><span>share of checkouts completed</span></div><div><b>8×</b><span>orders a day, from a low base</span></div></div>
+              <p class="cov-note">India, first 9 days after the change. Fewer players reached checkout in the same period, and it was too early to measure returns.</p>
+              <p class="cov-note">I show relative numbers only. The absolute numbers stay with PlaySuper.</p></div>
+            <h4>What I owned</h4><div><p>The analysis, the calls, the change request and the before-and-after read. A supply partner set the new minimum. Engineering built the change.</p></div>
+            <h4>Next</h4><div><p>A buyer score that rewards reliable players, and more reasons to trust a first prepaid order.</p></div>
+          </div>
+          <div class="study-foot"><button type="button" data-close="2">Close case</button><button type="button" data-next="3">Next case →</button></div>
+        </div></div></section>
+
+        <section class="study" id="study-3" hidden aria-label="CSM Hub case study"><div><div class="study-in">
+          <div class="meta">
+            <div><span>Index</span>03/05</div><div><span>Role</span>Product Management Intern</div>
             <div><span>Timeline</span>Apr–Jul 2026</div><div><span>Tools</span>React, Supabase, Gemini API, Upstash Redis, Claude Code + MCP</div>
           </div>
           <div class="sec">
@@ -847,12 +986,12 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
             <h4>Next</h4><div><p>A heads-up when an account starts slipping, before anyone has to look.</p></div>
             <h4>Links</h4><div class="links"><a href="https://csm-hub-seven.vercel.app/" target="_blank" rel="noopener">Live app</a></div>
           </div>
-          <div class="study-foot"><button type="button" data-close="1">Close case</button><button type="button" data-next="2">Next case →</button></div>
+          <div class="study-foot"><button type="button" data-close="3">Close case</button><button type="button" data-next="4">Next case →</button></div>
         </div></div></section>
 
-        <section class="study" id="study-2" hidden aria-label="Bengaluru Renter's Copilot case study"><div><div class="study-in">
+        <section class="study" id="study-4" hidden aria-label="Bengaluru Renter's Copilot case study"><div><div class="study-in">
           <div class="meta">
-            <div><span>Index</span>02/03</div><div><span>Role</span>Builder</div>
+            <div><span>Index</span>04/05</div><div><span>Role</span>Builder</div>
             <div><span>Timeline</span>Aug 2026</div><div><span>Tools</span>Python, Playwright, SQLite, XGBoost, Streamlit, GitHub Actions</div>
           </div>
           <div class="sec">
@@ -865,12 +1004,12 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
             <h4>Impact</h4><div><div class="pull"><div><b>115</b><span>deals flagged per week</span></div><div><b>23.1%</b><span>average pricing error, down from about 33%</span></div><div><b>39 → 1,566</b><span>unique listings after I found and fixed a location bug</span></div></div></div>
             <h4>Links</h4><div class="links"><a href="https://bengaluru-renter-copilot-mutz7yduhghtw54edjhquq.streamlit.app" target="_blank" rel="noopener">Live app</a><a href="https://github.com/rajveer-2004/bengaluru-renter-copilot" target="_blank" rel="noopener">GitHub</a></div>
           </div>
-          <div class="study-foot"><button type="button" data-close="2">Close case</button><button type="button" data-next="3">Next case →</button></div>
+          <div class="study-foot"><button type="button" data-close="4">Close case</button><button type="button" data-next="5">Next case →</button></div>
         </div></div></section>
 
-        <section class="study" id="study-3" hidden aria-label="WizCommerce launch readiness case study"><div><div class="study-in">
+        <section class="study" id="study-5" hidden aria-label="WizCommerce launch readiness case study"><div><div class="study-in">
           <div class="meta">
-            <div><span>Index</span>03/03</div><div><span>Role</span>Product Management Intern</div>
+            <div><span>Index</span>05/05</div><div><span>Role</span>Product Management Intern</div>
             <div><span>Timeline</span>Apr–Jul 2026</div><div><span>Tools</span>Jira, UAT, PRDs</div>
           </div>
           <div class="sec">
@@ -884,10 +1023,22 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
             <h4>Coverage</h4><div><div class="cov-wrap"><table class="cov"><caption class="sr">Storefront areas covered by UAT for each of the three US client stores, all live</caption><thead><tr><th scope="col">Store</th><th scope="col">Home</th><th scope="col">Listing</th><th scope="col">Product</th><th scope="col">Cart</th><th scope="col" class="hot">Checkout</th><th scope="col">Live</th></tr></thead><tbody><tr><td><a href="https://kavanadecor.com/" target="_blank" rel="noopener">Kavana</a></td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td class="hot">&#10003;</td><td>&#10003;</td></tr><tr><td><a href="https://tremontfloral.com/" target="_blank" rel="noopener">Tremont Floral</a></td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td class="hot">&#10003;</td><td>&#10003;</td></tr><tr><td><a href="https://atlaslightingandhome.com/" target="_blank" rel="noopener">Atlas</a></td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td class="hot">&#10003;</td><td>&#10003;</td></tr></tbody></table></div><p class="cov-note">20+ blockers ranked by user impact, checkout first.</p></div>
             <h4>Impact</h4><div><div class="pull"><div><b>3</b><span>US client go-lives</span></div><div><b>424</b><span>test cases logged</span></div></div></div>
           </div>
-          <div class="study-foot"><button type="button" data-close="3">Close case</button><button type="button" data-next="1">Next case →</button></div>
+          <div class="study-foot"><button type="button" data-close="5">Close case</button><button type="button" data-next="1">Next case →</button></div>
         </div></div></section>
 
       </div>
+
+      <section class="tile ship" id="playsuper" aria-labelledby="ship-h">
+        <h2 class="label" id="ship-h">Also at PlaySuper · since Nov 2026</h2>
+        <div class="rows3">
+          <div class="it"><span class="st live">Live</span><h3>Daily store report</h3><p>An automated India and US report in Slack, plus one shared dashboard. It replaced a manual report.</p></div>
+          <div class="it"><span class="st">In review</span><h3>Recommendation logic</h3><p>New product cards in games brought 64% more store visits, but no extra orders. I wrote new logic that aims for orders, not taps.</p></div>
+          <div class="it"><span class="st">In build</span><h3>Store styling for studios</h3><p>Game studios match the store to their own look, preview it and publish it without our help.</p></div>
+          <div class="it"><span class="st">In design</span><h3>Self-serve setup</h3><p>24 improvements that let a studio connect the store on its own, instead of asking us on chat.</p></div>
+          <div class="it"><span class="st">In review</span><h3>Store rewards</h3><p>Flows, rules, events and edge cases for the game layer that brings players back to the store.</p></div>
+          <div class="it"><span class="st live">On stage</span><h3>Atlassian for Startups</h3><p>Co-presented PlaySuper and its placement engine with our ML engineer at Demo Night, Gurgaon.</p></div>
+        </div>
+      </section>
 
       <section class="tile exp" id="experience" aria-labelledby="exp-h">
         <span class="label" id="exp-h">Experience</span>
@@ -896,10 +1047,10 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
             <li class="role now"><span class="rt">Product Associate Intern, PlaySuper <b class="now-tag">Now</b></span><em>Gurgaon · Nov 2026 – present</em>
               <p class="small">PlaySuper puts real stores inside mobile games, so players can buy products and gift cards without leaving the game. I work with the founding and product team on that store.</p>
               <ul class="pts">
-                <li>Wrote the product spec for the store's new homepage, product list and product pages. The tech team is building it now.</li>
+                <li>Wrote the product spec for the store's new homepage, product list and product pages. It is now live in India and the US.</li>
                 <li>Built the daily India and US report, game by game, that the team uses to spot drops early.</li>
                 <li>Called shoppers who left at payment. The biggest blocker wasn't price: people didn't believe they could really buy something through a game.</li>
-                <li>Turned that into fixes: a WhatsApp campaign for cash-on-delivery and ideas to build buyer trust.</li>
+                <li>Turned that into fixes: an easier cash-on-delivery rule and a store banner about it. The share of checkouts completed rose about 7×.</li>
               </ul></li>
             <li class="role"><span class="rt">Product Management Intern, WizCommerce</span><em>Bengaluru · Apr – Jul 2026</em>
               <ul class="pts">
@@ -913,7 +1064,7 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
               </ul></li>
           </ul></dd></div>
           <div class="lrow"><dt>Education</dt><dd>B.Tech ECE, NIT Delhi<em>2022–2026</em></dd></div>
-          <div class="lrow"><dt>Awards (3)</dt><dd><ul>
+          <div class="lrow"><dt>Awards</dt><dd><ul>
             <li>Winner, Tech Odyssey (NIT Delhi)</li>
             <li>Top 10, Fetchathon 2.0</li>
             <li>Logistics Lead, Zeal 2024 (500+ attendees)</li>
@@ -929,13 +1080,15 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
           <div class="body" id="a2" role="region" aria-labelledby="b2"><p>In my first rent scrape, only 39 of 513 listings were real. The rest were copies caused by a location bug.</p></div></div>
         <div class="acc"><button type="button" aria-expanded="false" aria-controls="a3" id="b3"><span><sup>03</sup>Use the simplest thing that works.</span><span class="pm" aria-hidden="true">+</span></button>
           <div class="body" id="a3" role="region" aria-labelledby="b3"><p>For Renter's Copilot, plain text rules beat an AI model on accuracy, speed and cost.</p></div></div>
+        <div class="acc"><button type="button" aria-expanded="false" aria-controls="a4" id="b4"><span><sup>04</sup>Say when a number is weak.</span><span class="pm" aria-hidden="true">+</span></button>
+          <div class="body" id="a4" role="region" aria-labelledby="b4"><p>After a launch, orders rose 40%. With 5 days of data, that could be luck, so I called it an early signal and planned a re-test.</p></div></div>
       </section>
 
       <div class="tile clock" tabindex="0" role="button" aria-pressed="false" aria-label="Local time. Activate to switch between New Delhi time and your own time zone.">
         <span class="label" id="clk-h">Local time · click to switch</span>
         <div class="t fl" id="clock" role="img" aria-label="Local time in New Delhi">--:--</div>
         <p id="clk-zone">New Delhi · IST</p>
-        <p class="small" style="margin-top:8px">Probably debugging a SQL query. Say hi.</p>
+        <p class="small" style="margin-top:8px">Probably rewriting a PRD, or in the metro. Say hi.</p>
       </div>
 
       <section class="tile player vp" id="player" aria-label="Music player">
@@ -975,9 +1128,24 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
         </div>
       </section>
 
+      <section class="tile coin" id="coin" aria-labelledby="coin-h">
+        <span class="label">My day job, in one tile</span>
+        <p class="hook serif" id="coin-h">Play. Earn coins. Pay less.</p>
+        <div class="coin-row">
+          <button class="coin-btn" id="coinBtn" type="button" aria-label="Collect a coin"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="46" fill="var(--accent)"/><circle cx="48" cy="48" r="37" fill="none" stroke="var(--tile)" stroke-opacity=".55" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/><path d="M38 66V32h12a9 9 0 0 1 0 18H38M50 50l10 16" fill="none" stroke="var(--tile)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="coin-body">
+            <p class="coin-name">A chat with Rajveer</p>
+            <div class="coin-price"><s>₹500</s><b class="fl" id="coinPrice" role="img" aria-label="Price: 500 rupees">₹500</b></div>
+            <div class="pips" id="pips" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="coin-foot"><p class="small" id="coinMsg" role="status">Tap the coin. Each one takes ₹50 off.</p><button class="claim" id="claim" type="button" hidden>Claim it →</button></div>
+      </section>
+
       <section class="tile more" aria-labelledby="more-h">
         <span class="label" id="more-h">More projects</span>
         <div class="rows">
+          <div class="proj"><span class="label">Game · Web app · Dec 2026</span><h3>Cricket Lab</h3><p>Pick an XI from about 1,400 players, bid in live auctions with friends, and simulate T20, ODI and Test matches.</p><div class="links"><a href="https://cricket-lab-nine.vercel.app/" target="_blank" rel="noopener">Play →</a></div></div>
           <div class="proj"><span class="label">Data · Fintech</span><h3>Credit Risk and Fraud Detection</h3><p>Sorts 150K borrowers into 3 risk groups. The riskiest group defaults 22x more often than the safest.</p><div class="links"><a href="https://github.com/rajveer-2004/credit-risk-fraud-detection" target="_blank" rel="noopener">GitHub →</a></div></div>
           <div class="proj"><span class="label">Hiring · Trust</span><h3>Veritas</h3><p>Spots cheating in online interviews, and only raises a flag when two separate signals agree, so honest candidates aren't accused.</p><div class="links"><a href="https://github.com/rajveer-2004/veritas" target="_blank" rel="noopener">GitHub →</a></div></div>
           <div class="proj"><span class="label">Tax · Fintech</span><h3>Zamp Nexus Analyzer</h3><p>A map of the US states where a business owes sales tax, with a short plain-English note on each.</p><div class="links"><a href="https://nexus-analyzer-wine.vercel.app/" target="_blank" rel="noopener">Live →</a><a href="https://github.com/rajveer-2004/nexus-analyzer" target="_blank" rel="noopener">GitHub →</a></div></div>
@@ -989,7 +1157,7 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
         <dl>
           <div><dt>Product</dt><dd>PRDs, user stories, funnel analysis, event tracking, A/B tests, launch testing, user calls</dd></div>
           <div><dt>Data</dt><dd>SQL, Python, Metabase, Power BI, Excel</dd></div>
-          <div><dt>Build</dt><dd>React, FastAPI, Supabase, Vercel, and AI coding tools to ship prototypes fast</dd></div>
+          <div><dt>Build</dt><dd>React, FastAPI, Supabase, Vercel, Figma, and AI coding tools to ship prototypes fast</dd></div>
         </dl>
       </section>
 
@@ -1123,6 +1291,29 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
     clk.setAttribute('aria-label',(useYou?'Your local time, ':'Local time in New Delhi, ')+p.slice(0,2)+':'+p.slice(2)+' '+q.ap);
   }
 
+  /* coin tile: ten taps take the price from 500 to 0, the way coins work in the store */
+  (function(){
+    var btn=$('#coinBtn'),price=$('#coinPrice'),pips=$('#pips'),msg=$('#coinMsg'),claim=$('#claim'),n=0,MAX=10;
+    price.textContent='';
+    var sign=document.createElement('span');sign.className='fs';sign.textContent='\u20B9';price.appendChild(sign);
+    var ds=['5','0','0'].map(function(c){var d=mkDigit(c);price.appendChild(d);return d});
+    for(var i=0;i<MAX;i++)pips.appendChild(document.createElement('i'));
+    var LINES={1:'That is the whole idea. Keep going.',5:'Half price. Players pay the rest for real.',9:'One more.',10:'100% off. Limited stock: one Rajveer.'};
+    btn.addEventListener('click',function(){
+      if(n>=MAX)return;
+      n++;var v=('00'+(500-n*50)).slice(-3);
+      ds.forEach(function(d,i){setDigit(d,v[i],260)});
+      price.setAttribute('aria-label','Price: '+(500-n*50)+' rupees');
+      pips.children[n-1].classList.add('on');
+      if(LINES[n])msg.textContent=LINES[n];
+      if(!reduce){var p=document.createElement('span');p.className='plus';p.textContent='+1';btn.appendChild(p);setTimeout(function(){p.remove()},800)}
+      if(n===MAX){claim.hidden=false;btn.setAttribute('aria-disabled','true')}
+    });
+    claim.addEventListener('click',function(){
+      window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent('221220050@nitdelhi.ac.in')+'&su='+encodeURIComponent('I collected 10 coins'),'_blank','noopener');
+    });
+  })();
+
   /* accordion (one open at a time) */
   $$('.acc button').forEach(function(b){
     b.addEventListener('click',function(){
@@ -1173,12 +1364,12 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
      Everything eases toward a target each frame, so nothing ever jumps. */
   $$('.ba-c',fn).forEach(function(c){
     var kind=c.getAttribute('data-ba'),lv=$('.lv span',c),scr=$('.scr',c),t=1,tt=1,tau=90,raf=0,last=0,hov=false,phase='';
-    var arc=$('.arc.after',c),hand=$('.hand',c),hit=$('.hit',c),cuts=$$('.cut',c);
+    var arc=$('.arc.after',c),hand=$('.hand',c),hit=$('.hit',c),lvl=$('.lvl',c);
     function draw(k){
       t=k;scr.style.setProperty('--t',k.toFixed(3));
       if(kind==='dial'){var m=35-31*k;arc.setAttribute('stroke-dasharray',m.toFixed(2)+' 60');hand.setAttribute('transform','rotate('+(m*6).toFixed(1)+' 40 40)');lv.textContent=Math.round(m)}
+      else if(kind==='bag'){var g=1+6*k;lvl.style.setProperty('--f',(g/7).toFixed(3));lv.textContent=k>.99?'~7':g.toFixed(1)}
       else if(kind==='target'){var e=33-9.9*k;hit.setAttribute('r',e.toFixed(2));lv.textContent=k<.01?'~33':e.toFixed(1)}
-      else{var f=10-4*k;cuts.forEach(function(b,i){b.style.fillOpacity=Math.max(0,Math.min(1,f-(6+i)))});var p=Math.round(40*k);lv.textContent=p?'\u2212'+p:'0'}
     }
     function frame(ts){
       var dt=Math.min(50,ts-last);last=ts;
@@ -1250,8 +1441,8 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
     var open=tiles.filter(function(x){return x.getAttribute('aria-expanded')==='true'})[0];if(!open)return;
     var id=+open.getAttribute('data-case');
     if(e.key==='Escape'){setCase(null);open.focus()}
-    else if(e.key==='ArrowRight'){setCase(id%3+1,true)}
-    else if(e.key==='ArrowLeft'){setCase(id===1?3:id-1,true)}
+    else if(e.key==='ArrowRight'){setCase(id%tiles.length+1,true)}
+    else if(e.key==='ArrowLeft'){setCase(id===1?tiles.length:id-1,true)}
   });
   var blobs=$$('.blob',document.getElementById('dock')),blobPlaced=false,curIdx=-1,pull=0;
   function placeBlobs(){
@@ -1389,14 +1580,14 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
      (and the /audio/test folder) once your own songs are working. Any file that is missing is skipped. */
   var TRACKS=[
     {title:'The Neighbourhood - Reflections',src:'audio/song1.mp3',lrc:'audio/lyrics/song1.lrc'},
-    {title:'The Weeknd - Timeless (Instrumental)',src:'audio/song2.mp3',lrc:'audio/lyrics/song2.lrc'},
-    {title:'Daft Punk - End of Line (From TRON Legacy)',src:'audio/song3.mp3',lrc:'audio/lyrics/song3.lrc'},
+    {title:'The Weeknd - Timeless (Instrumental)',src:'audio/song2.mp3'},
+    {title:'Daft Punk - End of Line (From TRON Legacy)',src:'audio/song3.mp3'},
     {title:'Kanye West - Flashing Lights',src:'audio/song4.mp3',lrc:'audio/lyrics/song4.lrc'},
     {title:'Don Toliver - E85',src:'audio/song5.mp3',lrc:'audio/lyrics/song5.lrc'},
     {title:'Doja Cat - So High',src:'audio/song6.mp3',lrc:'audio/lyrics/song6.lrc'},
-    {title:'The Weeknd - Die For You (Instrumental)',src:'audio/song7.mp3',lrc:'audio/lyrics/song7.lrc'},
+    {title:'The Weeknd - Die For You (Instrumental)',src:'audio/song7.mp3'},
     {title:'Post Malone, Swae Lee - Sunflower',src:'audio/song8.mp3',lrc:'audio/lyrics/song8.lrc'},
-    {title:'Justin Beiber - Company',src:'audio/song9.mp3',lrc:'audio/lyrics/song9.lrc'},
+    {title:'Justin Bieber - Company',src:'audio/song9.mp3',lrc:'audio/lyrics/song9.lrc'},
     {title:'Tame Impala - Loser',src:'audio/song10.mp3',lrc:'audio/lyrics/song10.lrc'},
     {title:'JOJI - Slow Dancing In The Dark',src:'audio/song11.mp3',lrc:'audio/lyrics/song11.lrc'},
     {title:'Arpit Bala - Rakhlo Tum Chupake',src:'audio/song12.mp3',lrc:'audio/lyrics/song12.lrc'},
@@ -1771,6 +1962,8 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
     if(t.matches('.ba-c'))return play('hero.select');
     if(t.matches('#replay'))return play('hero.replay');
     if(t.matches('.metric'))return play('tiles.snap');
+    if(t.matches('.coin-btn'))return t.getAttribute('aria-disabled')==='true'?0:play('tiles.snap');
+    if(t.matches('.claim'))return play('contact.send');
     if(t.matches('[data-case]'))return play(exp(t)?'case.close':'case.open');
     if(t.matches('[data-close]'))return play('case.close');
     if(t.matches('[data-next]'))return play('case.next');
