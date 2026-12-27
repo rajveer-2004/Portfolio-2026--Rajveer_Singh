@@ -1,16 +1,17 @@
 # Rajveer Singh: portfolio
 
-A single-page portfolio that opens as the worst website on the internet. Press the yellow button to fix it. Each fix shows a real project, and the junk falls with real physics (Matter.js).
+A single-page portfolio made of frosted glass panes in front of 3D objects. Each project has one object. On a computer, you can drag the glass pane at the top.
 
-Add `#clean` to the address to open the fixed version.
+Add `#product-1` to `#product-5` to the address to open a case directly.
 
 | Path | What it is |
 | --- | --- |
 | `index.html` | The site that visitors get. The build writes this file, so do not edit it by hand |
 | `src/page.html` | The text and structure of the page |
 | `src/style.css` | The styles |
-| `src/ui.js` | The broken parts, the fixes, falling junk, music player and case studies |
+| `src/ui.js` | The draggable glass, scroll movement, cases and music player |
 | `src/world.js`, `src/glyphs.json` | Left from the earlier marble machine. This version does not use them |
+| `img/` | The 3D objects, made in Blender |
 | `resume.pdf` | The resume that the Resume buttons download |
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Site icons |
 | `og-image.png` | The preview picture for shared links |
