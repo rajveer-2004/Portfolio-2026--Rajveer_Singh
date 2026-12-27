@@ -1,14 +1,16 @@
 # Rajveer Singh: portfolio
 
-A single-page portfolio, built as a 3D marble machine with Three.js. Every marble is a user, and each project gets more of them to the end.
+A single-page portfolio that opens as the worst website on the internet. Press the yellow button to fix it. Each fix shows a real project, and the junk falls with real physics (Matter.js).
+
+Add `#clean` to the address to open the fixed version.
 
 | Path | What it is |
 | --- | --- |
 | `index.html` | The site that visitors get. The build writes this file, so do not edit it by hand |
 | `src/page.html` | The text and structure of the page |
 | `src/style.css` | The styles |
-| `src/ui.js` | Music player, case studies, buttons and sounds |
-| `src/world.js` | The 3D marble machine |
+| `src/ui.js` | The broken parts, the fixes, falling junk, music player and case studies |
+| `src/world.js`, `src/glyphs.json` | Left from the earlier marble machine. This version does not use them |
 | `resume.pdf` | The resume that the Resume buttons download |
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Site icons |
 | `og-image.png` | The preview picture for shared links |
