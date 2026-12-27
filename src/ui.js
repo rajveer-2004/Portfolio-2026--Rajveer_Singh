@@ -57,7 +57,10 @@ dlg.addEventListener('close',()=>{root.style.overflow='';lenis&&lenis.start();hi
 $$('[data-case]').forEach(b=>b.onclick=()=>open(+b.dataset.case));const deep=()=>{const m=/^#product-([1-5])$/.exec(location.hash);if(m)open(+m[1])};deep();addEventListener('hashchange',deep);
 
 /* ---------- start the machine ---------- */
-let need=true,last=0,slow=0,frames=0,tq=0,seen=false;const you=$('#you'),tip=$('#tip'),cv=$('#gl');
+let need=true,last=0,slow=0,frames=0,avg=0,trial=null,beat=1/60,tq=0,seen=false;const you=$('#you'),tip=$('#tip'),cv=$('#gl');
+function dropShadow(){const s=W.sun.shadow;if(s.map){s.map.dispose();s.map=null}if(s.mapPass){s.mapPass.dispose();s.mapPass=null}}
+/* some browsers hold every page at 30 frames a second, to save power: find that out first */
+function pace(done){const a=[];let p=0;const f=t=>{if(p)a.push(t-p);p=t;if(a.length<8&&!document.hidden)requestAnimationFrame(f);else{a.sort((x,y)=>x-y);beat=Math.min(.05,Math.max(1/60,(a[3]||16)/1000));done()}};requestAnimationFrame(f)}
 function boot(){
   try{W=new World(cv,{reduce,dark:root.dataset.mode==='dark',songs:TRACKS.map(t=>t.c[0]),note,play:press,level,cur:()=>began&&!au.paused?cur:-1})}catch(e){W=null;return}
   root.classList.add('w3');$$('.sw').forEach(fit);W.sc=scrollY;W.layout();
@@ -73,8 +76,11 @@ function tick(dt){W.sc=scrollY;W.atEnd=scrollY+innerHeight>document.documentElem
 function loop(t){requestAnimationFrame(loop);if(lenis)lenis.raf(t);if(document.hidden)return;const dt=Math.min(.05,(t-last)/1000||.016);last=t;
   if(reduce){if(need||W.sc!==scrollY){need=false;W.sc=scrollY;for(let i=0;i<40;i++)W.step(.016);tick(.016)}return}
   if(dlg.open&&++tq%4)return;tick(dt);
-  frames++;if(frames>50){slow=slow*.95+(dt>.0215?1:0)*.05;if(slow>.6&&!W.low){const lo=Math.min(W.dmax,innerWidth<821?2:1.5);if(W.dpr>lo){W.dpr=lo;W.r.setPixelRatio(lo);W.r.setSize(W.vw,W.vh,false)}else{W.low=1;{const q=W.sun.shadow.mapSize.x/2;W.sun.shadow.mapSize.set(q,q)}W.sun.shadow.blurSamples=8;if(W.sun.shadow.map){W.sun.shadow.map.dispose();W.sun.shadow.map=null}}slow=0;frames=0;W.render()}}
+  /* lower the quality only if frames are late compared with what this browser can show, and only keep it if it helps */
+  frames++;avg=avg?avg*.96+dt*.04:dt;if(frames>50&&!W.done){
+    if(trial){if(frames>130){if(avg>trial.avg*.86){W.dpr=trial.dpr;W.sun.shadow.mapSize.set(trial.sh,trial.sh);dropShadow();W.r.setPixelRatio(W.dpr);W.r.setSize(W.vw,W.vh,false);W.render();W.done=1}trial=null;slow=0;frames=0}}
+    else{slow=slow*.95+(dt>beat*1.3?1:0)*.05;if(slow>.6){const lo=Math.min(W.dmax,innerWidth<821?2:1.5);trial={avg,dpr:W.dpr,sh:W.sun.shadow.mapSize.x};if(W.dpr>lo){W.dpr=lo;W.r.setPixelRatio(lo);W.r.setSize(W.vw,W.vh,false)}else if(!W.low){W.low=1;const q=trial.sh/2;W.sun.shadow.mapSize.set(q,q);W.sun.shadow.blurSamples=8;dropShadow()}else{W.done=1;trial=null}frames=0;slow=0;W.render()}}}
   /* the label on the visitor's marble */
   const show=innerWidth>820&&scrollY<innerHeight*.5&&W.onRail,p=W.you.position.clone().project(W.cam);you.classList.toggle('on',show);if(show){const mx=(p.x+1)/2*innerWidth,my=(1-p.y)/2*W.vh,lx=mx-you.offsetWidth-32;you.style.transform=lx>8?`translate(${lx}px,${my-18}px)`:`translate(12px,${my+44}px)`};if(frames%12===0)spy()}
-window.__m={get W(){return W},tick,open,load,au};
-spy();setTimeout(boot,30);
+window.__m={get W(){return W},get beat(){return beat},tick,open,load,au};
+spy();pace(boot);
