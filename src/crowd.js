@@ -3,9 +3,9 @@ const TAU=Math.PI*2,rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(
 export const SH=['#FFF6E3','#FFB62E','#FF6650','#6DB9FF','#2FB383','#FF9CC2','#1D2340','#9A86FF'];
 const DK=['#E2D5BA','#E0951A','#D94A37','#4A97E0','#1F9168','#E57BA5','#12172E','#7A66E0'];
 const SKIN=['#8A5636','#B9774C','#D49A6A','#6A3F28','#E8B98F','#A5673F'],HAIR=['#17131C','#2A1B18','#3B2417','#17131C','#5A3422','#8C8790'],LEG=['#2B3358','#45332E','#59607A','#20223A','#7A5A3E','#33415E'];
-const BODY=[[0,0,0,'crop','tee'],[1,1,1,'long','tee'],[2,0,2,'bun','dress'],[3,3,3,'crop','kurta'],[4,2,0,'bob','tee'],[5,0,4,'crop','pack'],[1,3,5,'long','kurta'],[0,1,2,'curl','tee'],[2,5,3,'bald','tee'],[5,2,1,'bun','pack'],[0,0,3,'cap','tee'],[3,0,1,'cap','tee'],[1,1,5,'cap','kurta'],[2,0,0,'cap','dress']];
+export const BODY=[[0,0,0,'crop','tee'],[1,1,1,'long','tee'],[2,0,2,'bun','dress'],[3,3,3,'crop','kurta'],[4,2,0,'bob','tee'],[5,0,4,'crop','pack'],[1,3,5,'long','kurta'],[0,1,2,'curl','tee'],[2,5,3,'bald','tee'],[5,2,1,'bun','pack'],[0,0,3,'cap','tee'],[3,0,1,'cap','tee'],[1,1,5,'cap','kurta'],[2,0,0,'cap','dress']];
 const CW=44,CH=58,FY=52,NF=7;// one cell, feet at FY; frames: 0 stand, 1-4 walk, 5-6 arms up
-function man(c,b,s,f){const[sk,hr,lg,hs,o]=b,skin=SKIN[sk],hair=HAIR[hr],leg=LEG[lg],sh=SH[s],dk=DK[s],w=f>0&&f<5?[0,1,0,-1][f-1]:0,up=f>4,bob=f>0&&f<5&&w===0?-1.2:f===6?-1:0;
+export function man(c,b,s,f){const[sk,hr,lg,hs,o]=b,skin=SKIN[sk],hair=HAIR[hr],leg=LEG[lg],sh=SH[s],dk=DK[s],w=f>0&&f<5?[0,1,0,-1][f-1]:0,up=f>4,bob=f>0&&f<5&&w===0?-1.2:f===6?-1:0;
  const R=(x,y,W,H,r,q)=>{c.fillStyle=q;c.beginPath();c.roundRect(x,y,W,H,r);c.fill()},C=(x,y,r,q)=>{c.fillStyle=q;c.beginPath();c.arc(x,y,r,0,TAU);c.fill()};
  c.fillStyle='rgba(0,0,0,.24)';c.beginPath();c.ellipse(2,.5,9,3.2,0,0,TAU);c.fill();
  // legs
@@ -49,16 +49,18 @@ export class Crowd{
  roam(p){const f=this.free||[0,.12,1,.96];p.tx=rnd(f[0],f[2])*this.W;p.ty=rnd(f[1],f[3])*this.H}
  /* glide the crowd to new places in one smooth move; neighbours stay neighbours */
  glide(T,d=.62,wave=.16){const F=this.P.filter(p=>!p.hide).sort((a,b)=>a.x-b.x);T=T.slice().sort((a,b)=>a.x-b.x);const st=F.length/Math.max(1,T.length),U=T.map((t,i)=>F[Math.min(F.length-1,Math.floor(i*st))]),free=new Set(F),g=Math.max(12,Math.round(Math.sqrt(T.length)*.9));
-  for(let i=0;i<T.length;i+=g){const a=T.slice(i,i+g).sort((p,q)=>p.y-q.y),b=U.slice(i,i+g).sort((p,q)=>p.y-q.y);a.forEach((t,k)=>{const p=b[k];free.delete(p);p.T=t;p.tx=t.x;p.ty=t.y;p.ns=t.s;p.sx=p.x;p.sy=p.y;p.q=-(t.x/this.W*wave+Math.random()*.05)/d;p.d=d;p.m=6;p.wait=0;p.sw=0;p.hop=0;p.aft=t.up?1:0;p.up=0})}
-  for(const p of free){p.T=null;p.up=0;p.ns=p.s;if(p.m!==2){p.m=2;p.wait=0;this.roam(p)}}
+  for(let i=0;i<T.length;i+=g){const a=T.slice(i,i+g).sort((p,q)=>p.y-q.y),b=U.slice(i,i+g).sort((p,q)=>p.y-q.y);a.forEach((t,k)=>{const p=b[k];free.delete(p);p.T=t;p.tx=t.x;p.ty=t.y;p.ns=t.s;p.sx=p.x;p.sy=p.y;p.q=-(t.x/this.W*wave+Math.random()*.05)/d;p.d=d;p.m=6;p.ez=0;p.wait=0;p.sw=0;p.hop=0;p.aft=t.up?1:0;p.up=0})}
+  const fb=(this.free?this.free[3]:.9)*this.H+30;for(const p of free){p.T=null;p.up=0;p.ns=p.s;if(p.y>fb){this.act([p],q=>[q.x<this.W/2?-60:this.W+60,this.H+70,.45,0,0]);continue}if(p.m!==2){p.m=2;p.wait=0;this.roam(p)}}
   if(this.o.still)for(const p of this.P)if(p.m===6){p.x=p.tx;p.y=p.ty;p.s=p.ns;p.m=1;p.up=p.aft}}
+ /* move people that already stand somewhere: f(p) gives [x,y,seconds,delay,ease] */
+ act(L,f){for(const p of L){const[x,y,d,w,z]=f(p);p.sx=p.x;p.sy=p.y;p.tx=x;p.ty=y;p.d=d;p.q=-w/d;p.ez=z||0;p.m=6;p.aft=0;p.up=0;p.hop=0;p.ns=p.s;if(this.o.still){p.x=x;p.y=y;p.m=1}}}
  jump(x,y,h=1){for(const p of this.P){const d=Math.hypot(p.x-x,p.y-y);if(d<420)p.hop=d/900+.001,p.hh=h*cl(1-d/460,.15,1)}}
  near(x,y){let b=null,m=60;for(const p of this.P){const d=Math.hypot(p.x-x,p.y-this.u*.5-y);if(d<m){m=d;b=p}}return b}
  step(dt){const{W,H,u}=this,R=u*2.1;let mv=0;this.t+=dt;const sc=this.sc;this.live=0;if(sc&&sc.tick)sc.tick(dt,this);if(this.live)mv=1;
   for(const p of this.P){
    if(p.hop>0){p.hop-=dt;if(p.hop<=0&&p.z===0)p.vz=230*this.s*p.hh+60*this.s}
    if(p.vz||p.z>0){p.z+=p.vz*dt;p.vz-=900*this.s*dt;if(p.z<=0){p.z=0;p.vz=0;if(p.ns!==undefined&&p.sw){p.s=p.ns;p.sw=0}}mv=1}
-   if(p.m===6){p.q+=dt/p.d;mv=1;if(p.q<=0){p.f=0;continue}const q=Math.min(1,p.q),e=q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2,nx=p.sx+(p.tx-p.sx)*e,ny=p.sy+(p.ty-p.sy)*e;p.ph+=Math.hypot(nx-p.x,ny-p.y)/(u*.24);p.x=nx;p.y=ny;p.f=1+(p.ph&3);if(q>.45)p.s=p.ns;if(q>=1){p.m=1;p.f=0;p.go=0;p.up=p.aft}continue}
+   if(p.m===6){p.q+=dt/p.d;mv=1;if(p.q<=0){p.f=0;continue}const q=Math.min(1,p.q),e=p.ez?Math.pow(q,p.ez):q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2,nx=p.sx+(p.tx-p.sx)*e,ny=p.sy+(p.ty-p.sy)*e;p.ph+=Math.hypot(nx-p.x,ny-p.y)/(u*.24);p.x=nx;p.y=ny;p.f=p.ez?5+((this.t*7+p.k*2)&1):1+(p.ph&3);if(q>.45)p.s=p.ns;if(q>=1){p.m=1;p.f=0;p.go=0;p.up=p.aft}continue}
    if(p.wait>0){p.wait-=dt;p.f=p.up?5:0;mv=1;continue}
    if(p.m===4||p.m===5)continue;// moved by the scene
    let tx=p.tx,ty=p.ty;if(p.m<3){const dx=tx-this.mx,dy=ty-this.my,d=Math.hypot(dx,dy*1.2);if(d<R){const k=(R-d)/(d||1);tx+=dx*k;ty+=dy*k*.8}}
