@@ -64,5 +64,5 @@ export class Crowd{
   const W=this.cv.width;for(const p of P){const x=p.x*D-oz;if(x<-zw||x>W||p.hide)continue;const s=p.s;let y=(p.y-p.z)*D-fz;if(p.a!==undefined&&p.a<1){if(p.a<=0)continue;c.save();c.translate(p.x*D,p.y*D);c.scale(p.a,p.a);c.rotate((1-p.a)*3*(p.k-.5));c.drawImage(this.at,((s&1)*NF+5)*zw,((s>>1)*BODY.length+p.b)*zh,zw,zh,-oz,-fz,zw,zh);c.restore();continue}
    c.drawImage(this.at,((s&1)*NF+(p.f|0))*zw,((s>>1)*BODY.length+p.b)*zh,zw,zh,x|0,y|0,zw,zh)}
   c.setTransform(D,0,0,D,0,0);if(this.sc&&this.sc.over)this.sc.over(c,this)}
- far(){for(const p of this.P)p.far=Math.hypot(p.tx-p.x,p.ty-p.y)/1.1}
+ far(){for(const p of this.P)p.far=Math.hypot(p.tx-p.x,p.ty-p.y)/.85}
 }
