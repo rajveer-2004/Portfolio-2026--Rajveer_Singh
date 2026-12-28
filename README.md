@@ -18,7 +18,7 @@ Add `#product-1` to `#product-5` to the address to open a case directly.
 | `resume.pdf` | The resume that the Resume link downloads |
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Site icons |
 | `og-image.png` | The preview picture for shared links |
-| `audio/` | Songs for the player |
+| `audio/` | Songs for the player. `audio/lyrics/` has the timed words (`.lrc`) that the crowd spells |
 | `vercel.json` | Vercel settings: serve this folder as it is |
 
 ## Change something
@@ -43,4 +43,4 @@ Then open http://localhost:8000.
 
 ## Change the music
 
-Put the file in `audio/`, edit the `TRACKS` list in `src/ui.js`, and build again.
+Put the file in `audio/`, edit the `TRACKS` list in `src/ui.js`, and build again. To make the crowd spell the words, add an `.lrc` file with line times and set `lrc` for that song.
