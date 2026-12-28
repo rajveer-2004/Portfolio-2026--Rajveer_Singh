@@ -1,11 +1,12 @@
 /* The crowd: flat 2D people on one canvas. Each scene gives them places to stand. */
 const TAU=Math.PI*2,rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),cl=(v,a,b)=>v<a?a:v>b?b:v,pick=a=>a[Math.random()*a.length|0];
 export const SH=['#FFF6E3','#FFB62E','#FF6650','#6DB9FF','#2FB383','#FF9CC2','#1D2340','#9A86FF'];
-const DK=['#E2D5BA','#E0951A','#D94A37','#4A97E0','#1F9168','#E57BA5','#12172E','#7A66E0'];
+let CUR=SH.slice(),DK=[];const dim=h=>'rgb('+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*.84)).join()+')';
+export function dress(a){CUR=a.slice();DK=CUR.map(dim)}dress(SH);export const shirt=i=>CUR[i];
 const SKIN=['#8A5636','#B9774C','#D49A6A','#6A3F28','#E8B98F','#A5673F'],HAIR=['#17131C','#2A1B18','#3B2417','#17131C','#5A3422','#8C8790'],LEG=['#2B3358','#45332E','#59607A','#20223A','#7A5A3E','#33415E'];
 export const BODY=[[0,0,0,'crop','tee'],[1,1,1,'long','tee'],[2,0,2,'bun','dress'],[3,3,3,'crop','kurta'],[4,2,0,'bob','tee'],[5,0,4,'crop','pack'],[1,3,5,'long','kurta'],[0,1,2,'curl','tee'],[2,5,3,'bald','tee'],[5,2,1,'bun','pack'],[0,0,3,'cap','tee'],[3,0,1,'cap','tee'],[1,1,5,'cap','kurta'],[2,0,0,'cap','dress']];
 const CW=44,CH=58,FY=52,NF=7;// one cell, feet at FY; frames: 0 stand, 1-4 walk, 5-6 arms up
-export function man(c,b,s,f){const[sk,hr,lg,hs,o]=b,skin=SKIN[sk],hair=HAIR[hr],leg=LEG[lg],sh=SH[s],dk=DK[s],w=f>0&&f<5?[0,1,0,-1][f-1]:0,up=f>4,bob=f>0&&f<5&&w===0?-1.2:f===6?-1:0;
+export function man(c,b,s,f){const[sk,hr,lg,hs,o]=b,skin=SKIN[sk],hair=HAIR[hr],leg=LEG[lg],sh=CUR[s],dk=DK[s],w=f>0&&f<5?[0,1,0,-1][f-1]:0,up=f>4,bob=f>0&&f<5&&w===0?-1.2:f===6?-1:0;
  const R=(x,y,W,H,r,q)=>{c.fillStyle=q;c.beginPath();c.roundRect(x,y,W,H,r);c.fill()},C=(x,y,r,q)=>{c.fillStyle=q;c.beginPath();c.arc(x,y,r,0,TAU);c.fill()};
  c.fillStyle='rgba(0,0,0,.24)';c.beginPath();c.ellipse(2,.5,9,3.2,0,0,TAU);c.fill();
  // legs
@@ -32,9 +33,10 @@ export class Crowd{
  constructor(cv,o){this.cv=cv;this.c=cv.getContext('2d');this.o=o;this.P=[];this.i=-1;this.mx=-999;this.my=-999;this.t=0;this.beat=0;this.size()}
  size(){const W=innerWidth,H=this.o.h(),D=Math.min(devicePixelRatio||1,2);this.W=W;this.H=H;this.D=D;this.cv.width=W*D;this.cv.height=H*D;this.ph=W<700;
   this.s=cl(Math.sqrt(W*H)/1500,.46,.9);this.u=40*this.s;this.N=this.ph?620:cl(Math.round(W*H/900),700,1500);
-  const z=this.s*D,a=this.at=document.createElement('canvas');this.zw=Math.ceil(CW*z);this.zh=Math.ceil(CH*z);a.width=this.zw*NF*2;a.height=this.zh*BODY.length*4;const c=a.getContext('2d');
-  for(let s=0;s<8;s++)for(let b=0;b<BODY.length;b++)for(let f=0;f<NF;f++){c.setTransform(z,0,0,z,((s&1)*NF+f)*this.zw+CW/2*z,((s>>1)*BODY.length+b)*this.zh+FY*z);man(c,BODY[b],s,f)}
+  this.atlas();
   while(this.P.length<this.N)this.P.push({x:rnd(-60,W+60),y:rnd(H*.12,H*.62),tx:0,ty:0,b:Math.random()*BODY.length|0,s:Math.random()*8|0,ph:rnd(4),v:0,z:0,vz:0,wait:0,m:0,sp:rnd(.85,1.2),up:0,k:Math.random()});this.P.length=this.N}
+ atlas(){const z=this.s*this.D,a=this.at=document.createElement('canvas');this.zw=Math.ceil(CW*z);this.zh=Math.ceil(CH*z);a.width=this.zw*NF*2;a.height=this.zh*BODY.length*4;const c=a.getContext('2d');
+  for(let s=0;s<8;s++)for(let b=0;b<BODY.length;b++)for(let f=0;f<NF;f++){c.setTransform(z,0,0,z,((s&1)*NF+f)*this.zw+CW/2*z,((s>>1)*BODY.length+b)*this.zh+FY*z);man(c,BODY[b],s,f)}}
  /* paint(ctx,w,h) draws a flat picture in shirt colours; the crowd stands on it */
  places(paint,box,n){const[x0,y0,w,h]=box,q=document.createElement('canvas');q.width=Math.ceil(w/2);q.height=Math.ceil(h/2);const c=q.getContext('2d',{willReadFrequently:true});c.scale(.5,.5);paint(c,w,h);const d=c.getImageData(0,0,q.width,q.height).data;let area=0;for(let i=3;i<d.length;i+=16)if(d[i]>127)area+=16;
   let p=Math.max(Math.sqrt(area/n),this.u*.43);const rgb=SH.map(v=>[1,3,5].map(k=>parseInt(v.slice(k,k+2),16))),out=[];const dx=p*.94,dy=p*1.06;let r=0;
@@ -69,7 +71,7 @@ export class Crowd{
   this.mv=mv}
  draw(){const{c,P,D,zw,zh}=this,oz=CW/2*this.s*D,fz=FY*this.s*D;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,this.cv.width,this.cv.height);c.setTransform(D,0,0,D,0,0);if(this.sc&&this.sc.under)this.sc.under(c,this);c.setTransform(1,0,0,1,0,0);
   for(let i=1;i<P.length;i++){const a=P[i],y=a.y;let j=i-1;while(j>=0&&P[j].y>y){P[j+1]=P[j];j--}P[j+1]=a}
-  const W=this.cv.width;for(const p of P){const x=p.x*D-oz;if(x<-zw||x>W||p.hide)continue;const s=p.s;let y=(p.y-p.z)*D-fz;if(p.a!==undefined&&p.a<1){if(p.a<=0)continue;c.save();c.translate(p.x*D,p.y*D);c.scale(p.a,p.a);c.rotate((1-p.a)*3*(p.k-.5));c.drawImage(this.at,((s&1)*NF+5)*zw,((s>>1)*BODY.length+p.b)*zh,zw,zh,-oz,-fz,zw,zh);c.restore();continue}
+  const W=this.cv.width;for(const p of P){const x=p.x*D-oz;if(x<-zw||x>W||p.hide||p.nd)continue;const s=p.s;let y=(p.y-p.z)*D-fz;if(p.a!==undefined&&p.a<1){if(p.a<=0)continue;c.save();c.translate(p.x*D,p.y*D);c.scale(p.a,p.a);c.rotate((1-p.a)*3*(p.k-.5));c.drawImage(this.at,((s&1)*NF+5)*zw,((s>>1)*BODY.length+p.b)*zh,zw,zh,-oz,-fz,zw,zh);c.restore();continue}
    c.drawImage(this.at,((s&1)*NF+(p.f|0))*zw,((s>>1)*BODY.length+p.b)*zh,zw,zh,x|0,y|0,zw,zh)}
   c.setTransform(D,0,0,D,0,0);if(this.sc&&this.sc.over)this.sc.over(c,this)}
  far(){for(const p of this.P)p.far=Math.hypot(p.tx-p.x,p.ty-p.y)/.85}
