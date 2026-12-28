@@ -7,7 +7,7 @@ Add `#product-1` to `#product-5` to the address to open a case directly.
 | Path | What it is |
 | --- | --- |
 | `index.html` | The site that visitors get. The build writes this file, so do not edit it by hand |
-| `src/page.html` | The text and structure of the page |
+| `src/page.html` | The text, the stories and their pictures |
 | `src/style.css` | The styles |
 | `src/crowd.js` | The people: how they look, walk, jump and find their places |
 | `src/scenes.js` | The picture and the behaviour of each screen |
