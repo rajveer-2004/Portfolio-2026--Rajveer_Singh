@@ -1,6 +1,6 @@
 # Rajveer Singh: portfolio
 
-A single-page portfolio made of frosted glass panes in front of 3D objects. Each project has one object that you can use: open the parcel, move the hand of the clock, spin the record. The 3D is live, with Three.js.
+A single-page portfolio made of a crowd. About 1,000 tiny people walk on one canvas and form a picture for each project. Move the cursor through them, click a person, or press the button on each screen. It uses no libraries on the page.
 
 Add `#product-1` to `#product-5` to the address to open a case directly.
 
@@ -9,14 +9,15 @@ Add `#product-1` to `#product-5` to the address to open a case directly.
 | `index.html` | The site that visitors get. The build writes this file, so do not edit it by hand |
 | `src/page.html` | The text and structure of the page |
 | `src/style.css` | The styles |
-| `src/ui.js` | The page logic: glass, cases, jobs and music player |
-| `src/world.js` | The 3D objects and what each one does |
-| `src/glyphs.json` | Left from an earlier version. This version does not use it |
-| `img/` | Pictures of the objects, for the case pages and for browsers without live 3D |
-| `resume.pdf` | The resume that the Resume buttons download |
+| `src/crowd.js` | The people: how they look, walk, jump and find their places |
+| `src/scenes.js` | The picture and the behaviour of each screen |
+| `src/ui.js` | Scrolling, stories, light mode and the music player |
+| `src/anek-latin.woff2` | The font, Anek Latin (SIL Open Font License) |
+| `src/world.js`, `src/glyphs.json`, `img/` | Left from earlier versions. This version does not use them |
+| `resume.pdf` | The resume that the Resume link downloads |
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Site icons |
 | `og-image.png` | The preview picture for shared links |
-| `audio/` | Songs for the player. Timed lyrics are in `audio/lyrics/` |
+| `audio/` | Songs for the player |
 | `vercel.json` | Vercel settings: serve this folder as it is |
 
 ## Change something
@@ -35,7 +36,7 @@ npm run build
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000. Lyrics do not load if you open the file directly.
+Then open http://localhost:8000.
 
 ## Change the music
 
