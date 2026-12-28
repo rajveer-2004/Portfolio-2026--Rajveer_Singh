@@ -47,12 +47,18 @@ export class Crowd{
   let w=o.walkers===undefined?(this.ph?16:34):o.walkers;for(const p of [...free].sort(()=>Math.random()-.5)){p.T=null;p.up=0;p.ns=p.s;if(w-->0){p.m=2;p.wait=rnd(1);this.roam(p)}else{p.m=3;p.wait=rnd(.5);p.tx=p.x<this.W/2?-50-rnd(60):this.W+50+rnd(60);p.ty=p.y}}
   if(this.o.still)for(const p of this.P){p.x=p.tx;p.y=p.ty;p.s=p.ns;p.wait=0}}
  roam(p){const f=this.free||[0,.12,1,.96];p.tx=rnd(f[0],f[2])*this.W;p.ty=rnd(f[1],f[3])*this.H}
+ /* glide the crowd to new places in one smooth move; neighbours stay neighbours */
+ glide(T,d=.62,wave=.16){const F=this.P.filter(p=>!p.hide).sort((a,b)=>a.x-b.x);T=T.slice().sort((a,b)=>a.x-b.x);const st=F.length/Math.max(1,T.length),U=T.map((t,i)=>F[Math.min(F.length-1,Math.floor(i*st))]),free=new Set(F),g=Math.max(12,Math.round(Math.sqrt(T.length)*.9));
+  for(let i=0;i<T.length;i+=g){const a=T.slice(i,i+g).sort((p,q)=>p.y-q.y),b=U.slice(i,i+g).sort((p,q)=>p.y-q.y);a.forEach((t,k)=>{const p=b[k];free.delete(p);p.T=t;p.tx=t.x;p.ty=t.y;p.ns=t.s;p.sx=p.x;p.sy=p.y;p.q=-(t.x/this.W*wave+Math.random()*.05)/d;p.d=d;p.m=6;p.wait=0;p.sw=0;p.hop=0;p.aft=t.up?1:0;p.up=0})}
+  for(const p of free){p.T=null;p.up=0;p.ns=p.s;if(p.m!==2){p.m=2;p.wait=0;this.roam(p)}}
+  if(this.o.still)for(const p of this.P)if(p.m===6){p.x=p.tx;p.y=p.ty;p.s=p.ns;p.m=1;p.up=p.aft}}
  jump(x,y,h=1){for(const p of this.P){const d=Math.hypot(p.x-x,p.y-y);if(d<420)p.hop=d/900+.001,p.hh=h*cl(1-d/460,.15,1)}}
  near(x,y){let b=null,m=60;for(const p of this.P){const d=Math.hypot(p.x-x,p.y-this.u*.5-y);if(d<m){m=d;b=p}}return b}
  step(dt){const{W,H,u}=this,R=u*2.1;let mv=0;this.t+=dt;const sc=this.sc;this.live=0;if(sc&&sc.tick)sc.tick(dt,this);if(this.live)mv=1;
   for(const p of this.P){
    if(p.hop>0){p.hop-=dt;if(p.hop<=0&&p.z===0)p.vz=230*this.s*p.hh+60*this.s}
    if(p.vz||p.z>0){p.z+=p.vz*dt;p.vz-=900*this.s*dt;if(p.z<=0){p.z=0;p.vz=0;if(p.ns!==undefined&&p.sw){p.s=p.ns;p.sw=0}}mv=1}
+   if(p.m===6){p.q+=dt/p.d;mv=1;if(p.q<=0){p.f=0;continue}const q=Math.min(1,p.q),e=q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2,nx=p.sx+(p.tx-p.sx)*e,ny=p.sy+(p.ty-p.sy)*e;p.ph+=Math.hypot(nx-p.x,ny-p.y)/(u*.24);p.x=nx;p.y=ny;p.f=1+(p.ph&3);if(q>.45)p.s=p.ns;if(q>=1){p.m=1;p.f=0;p.go=0;p.up=p.aft}continue}
    if(p.wait>0){p.wait-=dt;p.f=p.up?5:0;mv=1;continue}
    if(p.m===4||p.m===5)continue;// moved by the scene
    let tx=p.tx,ty=p.ty;if(p.m<3){const dx=tx-this.mx,dy=ty-this.my,d=Math.hypot(dx,dy*1.2);if(d<R){const k=(R-d)/(d||1);tx+=dx*k;ty+=dy*k*.8}}
