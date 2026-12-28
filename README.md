@@ -12,8 +12,10 @@ Add `#product-1` to `#product-5` to the address to open a case directly.
 | `src/crowd.js` | The people: how they look, walk, jump and find their places |
 | `src/scenes.js` | The picture and the behaviour of each screen |
 | `src/ui.js` | Scrolling, stories, light mode and the music player |
-| `src/anek-latin.woff2` | The font, Anek Latin (SIL Open Font License) |
-| `src/world.js`, `src/glyphs.json`, `img/` | Left from earlier versions. This version does not use them |
+| `src/instrument-serif.woff2` | The font for titles and numbers |
+| `src/hanken-grotesk.woff2` | The font for buttons and small text |
+| `src/anek-crowd.woff2` | The thick letters that the people form. It has only the characters `Rajver354Hi!` |
+| `src/anek-latin.woff2`, `src/world.js`, `src/glyphs.json`, `img/` | Left from earlier versions. This version does not use them |
 | `resume.pdf` | The resume that the Resume link downloads |
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Site icons |
 | `og-image.png` | The preview picture for shared links |
@@ -29,6 +31,8 @@ cd src
 npm install
 npm run build
 ```
+
+The three fonts use the SIL Open Font License.
 
 ## Run it on your computer
 
