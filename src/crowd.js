@@ -34,7 +34,7 @@ export class Crowd{
   this.s=cl(Math.sqrt(W*H)/1500,.46,.9);this.u=40*this.s;this.N=this.ph?620:cl(Math.round(W*H/900),700,1500);
   const z=this.s*D,a=this.at=document.createElement('canvas');this.zw=Math.ceil(CW*z);this.zh=Math.ceil(CH*z);a.width=this.zw*NF*2;a.height=this.zh*BODY.length*4;const c=a.getContext('2d');
   for(let s=0;s<8;s++)for(let b=0;b<BODY.length;b++)for(let f=0;f<NF;f++){c.setTransform(z,0,0,z,((s&1)*NF+f)*this.zw+CW/2*z,((s>>1)*BODY.length+b)*this.zh+FY*z);man(c,BODY[b],s,f)}
-  while(this.P.length<this.N)this.P.push({x:rnd(-60,W+60),y:rnd(H*.1,H+60),tx:0,ty:0,b:Math.random()*BODY.length|0,s:Math.random()*8|0,ph:rnd(4),v:0,z:0,vz:0,wait:0,m:0,sp:rnd(.85,1.2),up:0,k:Math.random()});this.P.length=this.N}
+  while(this.P.length<this.N)this.P.push({x:rnd(-60,W+60),y:rnd(H*.12,H*.62),tx:0,ty:0,b:Math.random()*BODY.length|0,s:Math.random()*8|0,ph:rnd(4),v:0,z:0,vz:0,wait:0,m:0,sp:rnd(.85,1.2),up:0,k:Math.random()});this.P.length=this.N}
  /* paint(ctx,w,h) draws a flat picture in shirt colours; the crowd stands on it */
  places(paint,box,n){const[x0,y0,w,h]=box,q=document.createElement('canvas');q.width=Math.ceil(w/2);q.height=Math.ceil(h/2);const c=q.getContext('2d',{willReadFrequently:true});c.scale(.5,.5);paint(c,w,h);const d=c.getImageData(0,0,q.width,q.height).data;let area=0;for(let i=3;i<d.length;i+=16)if(d[i]>127)area+=16;
   let p=Math.max(Math.sqrt(area/n),this.u*.43);const rgb=SH.map(v=>[1,3,5].map(k=>parseInt(v.slice(k,k+2),16))),out=[];const dx=p*.94,dy=p*1.06;let r=0;
@@ -49,12 +49,12 @@ export class Crowd{
  roam(p){const f=this.free||[0,.12,1,.96];p.tx=rnd(f[0],f[2])*this.W;p.ty=rnd(f[1],f[3])*this.H}
  jump(x,y,h=1){for(const p of this.P){const d=Math.hypot(p.x-x,p.y-y);if(d<420)p.hop=d/900+.001,p.hh=h*cl(1-d/460,.15,1)}}
  near(x,y){let b=null,m=60;for(const p of this.P){const d=Math.hypot(p.x-x,p.y-this.u*.5-y);if(d<m){m=d;b=p}}return b}
- step(dt){const{W,H,u}=this,R=u*2.1;let mv=0;this.t+=dt;const sc=this.sc;if(sc&&sc.tick)sc.tick(dt,this);
+ step(dt){const{W,H,u}=this,R=u*2.1;let mv=0;this.t+=dt;const sc=this.sc;this.live=0;if(sc&&sc.tick)sc.tick(dt,this);if(this.live)mv=1;
   for(const p of this.P){
    if(p.hop>0){p.hop-=dt;if(p.hop<=0&&p.z===0)p.vz=230*this.s*p.hh+60*this.s}
    if(p.vz||p.z>0){p.z+=p.vz*dt;p.vz-=900*this.s*dt;if(p.z<=0){p.z=0;p.vz=0;if(p.ns!==undefined&&p.sw){p.s=p.ns;p.sw=0}}mv=1}
    if(p.wait>0){p.wait-=dt;p.f=p.up?5:0;mv=1;continue}
-   if(p.m===4)continue;// moved by the scene
+   if(p.m===4||p.m===5)continue;// moved by the scene
    let tx=p.tx,ty=p.ty;if(p.m<3){const dx=tx-this.mx,dy=ty-this.my,d=Math.hypot(dx,dy*1.2);if(d<R){const k=(R-d)/(d||1);tx+=dx*k;ty+=dy*k*.8}}
    const dx=tx-p.x,dy=ty-p.y,d=Math.hypot(dx,dy);if(d>1.2){const sp=p.m===2?(d>240?110:46)*this.s*p.sp:Math.min(Math.max(150*this.s,p.far||0)*p.sp,d*7+18);const q=Math.min(d,sp*dt);p.x+=dx/d*q;p.y+=dy/d*q;p.ph+=q/(u*.17);p.f=1+(p.ph&3);p.go=1;mv=1;if(p.ns!==undefined&&p.s!==p.ns&&d<(p.far||200)*.8)p.s=p.ns}
    else{if(p.go){p.go=0;if(p.ns!==undefined)p.s=p.ns}if(p.m===2){p.wait=rnd(.5,3);this.roam(p)}p.f=p.up?5+((this.t*3+p.k*2)&1):0;if(p.up)mv=1}}
