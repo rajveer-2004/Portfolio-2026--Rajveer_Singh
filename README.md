@@ -43,4 +43,4 @@ Then open http://localhost:8000.
 
 ## Change the music
 
-Put the file in `audio/`, edit the `TRACKS` list in `src/ui.js`, and build again. To make the crowd spell the words, add an `.lrc` file with line times and set `lrc` for that song.
+Put the file in `audio/`, edit the `TRACKS` list in `src/ui.js`, and build again. To make the crowd spell the words, add an `.lrc` file with line times and set `lrc` for that song. Some words become a picture or a movement, such as "star" or "falling". The lists `PIC` and `ACT` in `src/ui.js` set these words, and `PX` in `src/scenes.js` has the pictures.
