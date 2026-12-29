@@ -2,15 +2,18 @@
 
 A single-page portfolio made of a crowd. About 1,000 tiny people walk on one canvas and form a picture for each project. Move the cursor through them, click a person, or press the button on each screen. It uses no libraries on the page.
 
+Each case study is a row of short steps. The crowd forms a new picture for each step, and "Read the details" opens the full text.
+
 Add `#product-1` to `#product-5` to the address to open a case directly.
 
 | Path | What it is |
 | --- | --- |
 | `index.html` | The site that visitors get. The build writes this file, so do not edit it by hand |
-| `src/page.html` | The text, the stories and their pictures |
+| `src/page.html` | All of the text. `<template id="s-…">` holds the steps of a case study, and `<template id="t-…">` holds its full text. In a step, `data-f` names the picture in `src/stories.js` |
 | `src/style.css` | The styles |
 | `src/crowd.js` | The people: how they look, walk, jump and find their places |
 | `src/scenes.js` | The picture and the behaviour of each screen |
+| `src/stories.js` | The pictures of the case studies |
 | `src/shows.js` | The moving picture and the backdrop of each song |
 | `src/themes.js` | The six colour sets, and the colours of each song |
 | `src/glass.js` | The liquid glass. The edge bends in Chromium browsers; other browsers show plain glass |
