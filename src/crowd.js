@@ -60,6 +60,7 @@ export class Crowd{
  near(x,y){let b=null,m=60;for(const p of this.P){const d=Math.hypot(p.x-x,p.y-this.u*.5-y);if(d<m){m=d;b=p}}return b}
  step(dt){const{W,H,u}=this,R=u*2.1;let mv=0;this.t+=dt;const sc=this.sc;this.live=0;if(sc&&sc.tick)sc.tick(dt,this);if(this.live)mv=1;
   for(const p of this.P){
+   const G=p.T&&p.T.g||1;if(p.g===undefined)p.g=1;if(p.g!==G){p.g=this.o.still||Math.abs(p.g-G)<.02?G:p.g+(G-p.g)*Math.min(1,dt*6);mv=1}
    if(p.hop>0){p.hop-=dt;if(p.hop<=0&&p.z===0)p.vz=230*this.s*p.hh+60*this.s}
    if(p.vz||p.z>0){p.z+=p.vz*dt;p.vz-=900*this.s*dt;if(p.z<=0){p.z=0;p.vz=0;if(p.ns!==undefined&&p.sw){p.s=p.ns;p.sw=0}}mv=1}
    if(p.m===6){p.q+=dt/p.d;mv=1;if(p.q<=0){p.f=0;continue}const q=Math.min(1,p.q),e=p.ez?Math.pow(q,p.ez):q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2,nx=p.sx+(p.tx-p.sx)*e,ny=p.sy+(p.ty-p.sy)*e;p.ph+=Math.hypot(nx-p.x,ny-p.y)/(u*.24);p.x=nx;p.y=ny;p.f=p.ez?5+((this.t*7+p.k*2)&1):1+(p.ph&3);if(q>.45)p.s=p.ns;if(q>=1){p.m=1;p.f=0;p.go=0;p.up=p.aft}continue}
@@ -71,7 +72,7 @@ export class Crowd{
   this.mv=mv}
  draw(){const{c,P,D,zw,zh}=this,oz=CW/2*this.s*D,fz=FY*this.s*D;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,this.cv.width,this.cv.height);c.setTransform(D,0,0,D,0,0);if(this.sc&&this.sc.under)this.sc.under(c,this);c.setTransform(1,0,0,1,0,0);
   for(let i=1;i<P.length;i++){const a=P[i],y=a.y;let j=i-1;while(j>=0&&P[j].y>y){P[j+1]=P[j];j--}P[j+1]=a}
-  const W=this.cv.width;for(const p of P){const x=p.x*D-oz;if(x<-zw||x>W||p.hide||p.nd)continue;const s=p.s;let y=(p.y-p.z)*D-fz;if(p.a!==undefined&&p.a<1){if(p.a<=0)continue;c.save();c.translate(p.x*D,p.y*D);c.scale(p.a,p.a);c.rotate((1-p.a)*3*(p.k-.5));c.drawImage(this.at,((s&1)*NF+5)*zw,((s>>1)*BODY.length+p.b)*zh,zw,zh,-oz,-fz,zw,zh);c.restore();continue}
+  const W=this.cv.width;for(const p of P){const x=p.x*D-oz;if(x<-zw||x>W||p.hide||p.nd)continue;const s=p.s;if(p.g>1.02){c.save();c.translate(p.x*D,(p.y-p.z*p.g)*D);const z=this.s*D*p.g;c.scale(z,z);man(c,BODY[p.b],s,p.f|0);c.restore();continue}let y=(p.y-p.z)*D-fz;if(p.a!==undefined&&p.a<1){if(p.a<=0)continue;c.save();c.translate(p.x*D,p.y*D);c.scale(p.a,p.a);c.rotate((1-p.a)*3*(p.k-.5));c.drawImage(this.at,((s&1)*NF+5)*zw,((s>>1)*BODY.length+p.b)*zh,zw,zh,-oz,-fz,zw,zh);c.restore();continue}
    c.drawImage(this.at,((s&1)*NF+(p.f|0))*zw,((s>>1)*BODY.length+p.b)*zh,zw,zh,x|0,y|0,zw,zh)}
   c.setTransform(D,0,0,D,0,0);if(this.sc&&this.sc.over)this.sc.over(c,this)}
  far(){for(const p of this.P)p.far=Math.hypot(p.tx-p.x,p.ty-p.y)/.85}

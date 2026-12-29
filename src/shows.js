@@ -1,12 +1,12 @@
 /* one moving picture and one backdrop for each song. Units: 1% of the picture height, x from the middle. */
 import{SH,shirt}from'./crowd.js';
 const[WH,YE,CO,SK,GR,PI,IN,VI]=SH,TAU=Math.PI*2,sin=Math.sin,cos=Math.cos;
-const EL=(c,x,y,a,b,q,r=0)=>{c.fillStyle=q;c.beginPath();c.ellipse(x,y,a,b,r,0,TAU);c.fill()},R=(c,x,y,w,h,q,r=0)=>{c.fillStyle=q;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()},CUT=(c,f)=>{c.globalCompositeOperation='destination-out';f();c.globalCompositeOperation='source-over'};
-const STAR=(c,x,y,r,q)=>{c.fillStyle=q;c.beginPath();for(let i=0;i<10;i++){const t=-Math.PI/2+i*Math.PI/5,k=i&1?r*.46:r;c.lineTo(x+cos(t)*k,y+sin(t)*k)}c.fill()};
-const HP=(c,x,y,s)=>{c.beginPath();c.moveTo(x,y+44*s);c.bezierCurveTo(x-66*s,y+2*s,x-44*s,y-50*s,x,y-20*s);c.bezierCurveTo(x+44*s,y-50*s,x+66*s,y+2*s,x,y+44*s)};
-const CL=(c,x,y,s,q)=>{c.fillStyle=q;c.beginPath();c.arc(x-24*s,y+8*s,20*s,0,TAU);c.arc(x,y-8*s,28*s,0,TAU);c.arc(x+28*s,y+6*s,22*s,0,TAU);c.rect(x-26*s,y+6*s,56*s,22*s);c.fill()};
-const MAN=(c,x,h,q,hd,k,leg=WH)=>{const s=h/100,b=100;c.fillStyle=leg;c.fillRect(x-14*s,b-30*s,11*s,30*s);c.fillRect(x+3*s,b-30*s,11*s,30*s);R(c,x-19*s,b-68*s,38*s,44*s,q,10*s);EL(c,x,b-85*s,16*s,16*s,hd)};
-const spin=(t,cx,cy,a)=>{const x=t.lx-cx,y=t.ly-cy,A=cos(a),B=sin(a);t.X=cx+x*A-y*B;t.Y=cy+x*B+y*A};
+export const EL=(c,x,y,a,b,q,r=0)=>{c.fillStyle=q;c.beginPath();c.ellipse(x,y,a,b,r,0,TAU);c.fill()},R=(c,x,y,w,h,q,r=0)=>{c.fillStyle=q;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()},CUT=(c,f)=>{c.globalCompositeOperation='destination-out';f();c.globalCompositeOperation='source-over'};
+export const STAR=(c,x,y,r,q)=>{c.fillStyle=q;c.beginPath();for(let i=0;i<10;i++){const t=-Math.PI/2+i*Math.PI/5,k=i&1?r*.46:r;c.lineTo(x+cos(t)*k,y+sin(t)*k)}c.fill()};
+export const HP=(c,x,y,s)=>{c.beginPath();c.moveTo(x,y+44*s);c.bezierCurveTo(x-66*s,y+2*s,x-44*s,y-50*s,x,y-20*s);c.bezierCurveTo(x+44*s,y-50*s,x+66*s,y+2*s,x,y+44*s)};
+export const CL=(c,x,y,s,q)=>{c.fillStyle=q;c.beginPath();c.arc(x-24*s,y+8*s,20*s,0,TAU);c.arc(x,y-8*s,28*s,0,TAU);c.arc(x+28*s,y+6*s,22*s,0,TAU);c.rect(x-26*s,y+6*s,56*s,22*s);c.fill()};
+export const MAN=(c,x,h,q,hd,k,leg=WH)=>{const s=h/100,b=100;c.fillStyle=leg;c.fillRect(x-14*s,b-30*s,11*s,30*s);c.fillRect(x+3*s,b-30*s,11*s,30*s);R(c,x-19*s,b-68*s,38*s,44*s,q,10*s);EL(c,x,b-85*s,16*s,16*s,hd)};
+export const spin=(t,cx,cy,a)=>{const x=t.lx-cx,y=t.ly-cy,A=cos(a),B=sin(a);t.X=cx+x*A-y*B;t.Y=cy+x*B+y*A};
 const inC=(x,y)=>Math.hypot(x-6,y-62)<17||Math.hypot(x-30,y-49)<24||Math.hypot(x-54,y-60)<19||(x>4&&x<56&&y>58&&y<79);
 export const SHOW={
  /* a star above water, and its reflection */
